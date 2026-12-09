@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WM-T 文脉 · 教师评审台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#183044;font:14px/1.65 system-ui,'Microsoft YaHei',sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid #c9d6de;background:#fff;padding:8px 13px;border-radius:7px;transition:.15s}
+button:hover{border-color:#267b82;color:#145d63}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:#176a73;color:#fff;border-color:#176a73}
+button.primary:hover{background:#125962;color:#fff}
+button.ghost{background:#f7fafb}
+button.active{background:#e0efee;color:#145d63;border-color:#76aaa9}
+button.danger{color:#a12a22;border-color:#e3c9c6}
+button.danger:hover{background:#fbf1f0;border-color:#a12a22}
+input,textarea,select{border:1px solid #ccd8df;border-radius:6px;padding:8px;background:#fff;max-width:100%}
+input:focus,textarea:focus,select:focus{outline:0;border-color:#3f8f92;box-shadow:0 0 0 3px rgba(23,106,115,.08)}
+textarea{width:100%;resize:vertical;line-height:1.8}
+header{background:#163445;color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header strong{font-size:21px;letter-spacing:.5px}
+header small{color:#a9c6cc;font-size:12px}
+header .row{gap:8px}
+header button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#eaf3f4}
+header button:hover{background:rgba(255,255,255,.16);border-color:#fff;color:#fff}
+header button.primary{background:#f2f7f7;color:#163445;border-color:#f2f7f7}
+header button.primary:hover{background:#fff;color:#0d2a36}
+main{max-width:1560px;margin:auto;display:grid;grid-template-columns:264px minmax(0,1fr);gap:18px;padding:20px}
+aside,.panel{background:#fff;border:1px solid #dfe7eb;border-radius:12px;padding:18px;box-shadow:0 1px 2px rgba(24,48,68,.04)}
+aside{align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.panel{margin-bottom:16px}
+h2,h3,p{margin:0 0 12px}
+h2{font-size:21px;letter-spacing:.3px}
+h3{font-size:15.5px}
+p{font-size:13.5px;line-height:1.75}
+small,.muted{color:#607783}
+.eyebrow{font-size:10.5px;letter-spacing:2px;color:#237d82;font-weight:700;margin-bottom:4px}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.tag{font-size:11px;border:1px solid #d5e2e7;border-radius:999px;padding:2px 9px;color:#587282;background:#f6fafb;white-space:nowrap}
+.tag.ok{color:#196a4a;border-color:#bfe0d2;background:#eef8f3}
+.tag.warn{color:#8a5a12;border-color:#eddcb8;background:#fdf6e7}
+.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.navtitle{font-size:11px;letter-spacing:1.4px;color:#8ba0ab;font-weight:700;margin:18px 0 7px}
+.students button{width:100%;text-align:left;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.students button small{margin-left:auto;color:#8ba0ab}
+.students button.active small{color:#145d63}
+.stage{flex:1;min-width:92px;text-align:left;padding:9px 11px}
+.stage b{display:block;font-size:12.5px}
+.stage small{font-size:10.5px;display:block;color:#7c909b}
+.stage.active{border-color:#176a73;background:#eef7f6}
+.notice{background:#eef6f6;padding:11px 13px;border-radius:8px;color:#2f5b5f;margin:12px 0;font-size:12.5px;line-height:1.75}
+.notice.warn{background:#fdf6e7;color:#7d5a18}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:#607783}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.foot{font-size:11px;color:#8ba0ab;line-height:1.65;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid #eaf0f3;padding:6px 5px;text-align:center}
+th{font-weight:600;color:#587282;font-size:11px}
+td:first-child,th:first-child{text-align:left}
+.big{font-size:38px;font-weight:700;line-height:1.1;letter-spacing:-1px;color:#0f3a46}
+.file{display:flex;align-items:center;gap:9px;border:1px solid #e6edf1;border-radius:8px;padding:7px 10px;margin-bottom:7px;font-size:12px;background:#fbfdfd}
+.file .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file button{padding:3px 9px;font-size:11px}
+.field{margin:10px 0}
+.field label{display:block;font-size:11.5px;color:#587282;margin-bottom:5px;font-weight:600}
+.scorerow{display:grid;grid-template-columns:1fr 78px;gap:4px 12px;align-items:center;padding:11px 0;border-bottom:1px dashed #e8eef2}
+.scorerow:last-child{border-bottom:0}
+.scorerow .nm{font-size:13.5px;font-weight:600}
+.scorerow .ds{font-size:11px;color:#8ba0ab;line-height:1.6}
+.scorerow input{width:78px;text-align:center;font-size:16px;font-weight:600;padding:7px 4px}
+.scorerow .aihint{grid-column:2;font-size:10.5px;color:#8a6a1c;text-align:center;line-height:1.4}
+.scorerow .aihint b{font-size:12px}
+.badge{display:inline-block;font-size:10.5px;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.badge.ag{color:#196a4a;background:#eaf6f0;border:1px solid #bfe0d2}
+/* 证据链 */
+.chain{display:flex;flex-direction:column;gap:0}
+.ch-node{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding-bottom:14px;position:relative}
+.ch-node::before{content:"";position:absolute;left:10px;top:22px;bottom:-2px;width:1px;background:#dfe9ed}
+.ch-node:last-child::before{display:none}
+.ch-dot{width:21px;height:21px;border-radius:50%;background:#eef6f6;border:1px solid #bfd9d7;color:#166b6f;font-size:10.5px;display:grid;place-items:center;font-weight:700;font-family:monospace;z-index:1}
+.ch-b{min-width:0}
+.ch-t{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.ch-t em{font-style:normal;font-size:10.5px;color:#8ba0ab;font-weight:400}
+.ch-c{font-size:12px;color:#3f5566;line-height:1.75;word-break:break-word}
+.ch-c.scroll{max-height:150px;overflow:auto;background:#fafcfc;border:1px solid #edf2f4;border-radius:6px;padding:8px 10px;white-space:pre-wrap}
+.kwlist{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.kwlist span{font-size:11px;border:1px solid #e2ebef;border-radius:5px;padding:1px 7px;color:#3f5566;background:#fafcfc}
+.routelist{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#3f5566}
+.routelist i{font-style:normal;color:#9aabb5;margin:0 5px}
+.st{font-size:10.5px;border-radius:999px;padding:0 7px;border:1px solid}
+.st.seen{color:#196a4a;border-color:#bfe0d2;background:#eef8f3}
+.st.unseen{color:#8a5a12;border-color:#eddcb8;background:#fdf6e7}
+.st.misread{color:#96302a;border-color:#eed3d0;background:#fdf2f1}
+.imgbox{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.imgbox figure{margin:0;width:150px}
+.imgbox img{width:150px;border-radius:7px;border:1px solid #e2ebef;display:block;background:#fafcfc}
+.imgbox figcaption{font-size:10.5px;color:#7c909b;line-height:1.5;margin-top:3px}
+.swatches{display:flex;gap:3px;margin-top:4px}
+.swatches i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
+.drop{border:1.5px dashed #c9d6de;border-radius:10px;padding:14px;text-align:center;background:#fbfdfd;font-size:12px;color:#6c818d}
+.drop b{color:#166b6f}
+.empty{text-align:center;color:#8ba0ab;font-size:12.5px;padding:26px 10px;line-height:1.8}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#163445;color:#fff;padding:10px 20px;border-radius:9px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+dialog{border:0;border-radius:14px;padding:24px 26px;max-width:min(760px,92vw);box-shadow:0 30px 80px rgba(10,30,40,.3)}
+dialog::backdrop{background:rgba(16,40,54,.42)}
+dialog h3{margin-bottom:10px}
+dialog .acts{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}
+@media (min-width:1181px){.colL{position:sticky;top:12px;align-self:start}}
+@media (max-width:1180px){.cols{grid-template-columns:1fr}main{grid-template-columns:1fr}aside{position:static;max-height:none}}
+@media print{header,aside,.no-print{display:none!important}main{grid-template-columns:1fr}}
+
+/* 作业原文 · 来源标注 */
+.ogbox{margin-top:14px;border:1px solid #e2ebef;border-radius:12px;padding:14px 16px;background:#fbfdfd}
+.og-h{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin-bottom:12px}
+.og-h b{font-size:12.5px;color:#22303a}
+.ogy{font-size:10.5px;color:#7b8f9b;display:flex;align-items:center;gap:4px;margin-left:auto}
+.ogi{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:8px}
+.ogi.ai{background:#ae3229}
+.ogi.fix{background:#1d473c}
+.ogi.stu{background:#22303a}
+.ogsec{border-left:3px solid #cfe0e6;padding:1px 0 1px 11px;margin-bottom:13px}
+.ogsec:last-child{margin-bottom:0}
+.ogsec.stu{border-color:#1d473c}
+.ogsec.fix{border-color:#a3812f}
+.ogsec.ai{border-color:#ae3229}
+.ogsh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.ogsh b{font-size:12px;color:#22303a}
+.ogsh em{font-style:normal;font-size:10.5px;color:#8ba0ab;margin-left:auto;font-family:ui-monospace,SFMono-Regular,monospace}
+.ogt{font-size:10px;padding:1px 7px;border-radius:20px;border:1px solid}
+.ogt.stu{color:#1d473c;border-color:rgba(29,71,60,.28);background:rgba(29,71,60,.06)}
+.ogt.fix{color:#8a6a12;border-color:rgba(163,129,47,.34);background:rgba(163,129,47,.1)}
+.ogt.ai{color:#ae3229;border-color:rgba(174,50,41,.28);background:rgba(174,50,41,.06)}
+.ogst{margin:0;font-size:12px;line-height:1.95;color:#22303a;white-space:pre-wrap}
+.og-ai{color:#ae3229}
+.og-fix{color:#1d473c;background:rgba(29,71,60,.05)}
+.og-stu{color:#22303a}
+.ogn{font-size:10px;color:#8ba0ab;border:1px dashed #dbe6ea;border-radius:20px;padding:1px 7px}
+</style>
+<style>.student-id-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.id-toggle{font-size:11px;padding:3px 7px;color:#176a73}.masked-id{font-family:monospace;color:#587282;font-size:12px}.low-score{color:#c52222;font-weight:700}</style><style>#agentSide{position:fixed;left:12px;top:155px;width:220px;background:#183b37;color:white;z-index:5}#agentSide button{display:block;width:100%;text-align:left;margin:8px 0;background:#eef4ef}#agentSide strong{font-size:18px}#wmxPage{margin-left:250px}body:has(#wmxPage[hidden]) main{margin-left:245px}summary{cursor:pointer} .low-score{color:#c52222;font-weight:bold}</style><style>body{background:#f6f2e9;color:#243b34}#agentSide{width:250px;top:145px;background:#1d302a;padding:18px;border:0;max-height:calc(100vh - 155px)}#agentSide button{background:#294139;color:#e9eee8;border:1px solid #42574d;padding:16px 12px;line-height:1.5}#agentSide button.active{background:#f6f2e9;color:#1d473c;border-color:#f6f2e9}#agentSide strong{display:block;font-size:23px}#wmxPage{margin:20px 24px 20px 290px;max-width:none}#wmxPage .bar{height:12px;background:#e4e9e1;margin:5px 0 12px}#wmxPage .bar i{background:linear-gradient(90deg,#376b55,#79a58c)}#wmxPage .panel,#wmxPage .metric{background:#fffdf8;border-color:#ded8c9}#wmxPage td{vertical-align:middle}#wmxPage td:last-child{min-width:125px}header{background:#1d473c} @media(max-width:800px){#agentSide{position:static;width:auto;display:flex;gap:5px;margin:10px}#agentSide button{padding:6px;font-size:11px}#wmxPage{margin:12px}body:has(#wmxPage[hidden]) main{margin:0}}</style><style>.og-aifix{color:#8154a1}.ogi.aifix{background:#8154a1}.ch-c.scroll{white-space:pre-wrap}</style></head>
+<body>
+<header>
+  <div>
+    <strong>WM-T / 文脉</strong>
+    <small style="display:block">教师评审台 · 品牌形象系统设计 · 六维能力评价</small>
+  </div>
+  <div class="row">
+    <span id="mode" class="tag" style="color:#cfe3e6;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)"></span>
+    <button id="btnSync" class="primary">接收学生作业 <span id="pendingN" class="badge ag" style="background:#fff;border-color:#fff;color:#163445">0</span></button>
+    <button id="btnImport">导入作业包</button>
+    <button id="btnBackup">备份档案</button>
+    <button id="btnRestore">恢复备份</button>
+    <input type="file" id="filePkg" accept=".json" hidden>
+    <input type="file" id="fileBackup" accept=".json" hidden>
+  </div>
+</header>
+
+<style>#wmxNav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;background:white;border-bottom:1px solid #dfe7eb}#wmxPage{max-width:1400px;margin:20px auto;padding:0 20px}#wmxPage .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}#wmxPage .metric{background:white;border:1px solid #dfe7eb;border-radius:12px;padding:18px}#wmxPage .bar{height:12px;background:#e8eff1;border-radius:8px;overflow:hidden}#wmxPage .bar i{display:block;height:100%;background:#267b82}#wmxPage td{padding:9px}#wmxPage .scroll{overflow:auto}#wmxPage textarea{min-height:85px}</style><nav id="wmxNav"><button data-page="overview">班级学情总览</button><button data-page="pre">前测诊断明细</button><button data-page="quiz">测验设计与发布</button><button data-page="path">专项任务设计与发布</button><button data-page="original">六维评价</button></nav><div id="wmxPage"></div><main>
+  <aside>
+    <div class="eyebrow">TEACHER WORKSPACE</div>
+    <h3 style="margin-bottom:8px">教学对象</h3>
+    <div class="field" style="margin-top:0">
+      <label for="className">班级 / 课程</label>
+      <input id="className" style="width:100%">
+    </div>
+
+    <div class="navtitle">待评作业 <span id="pendingTag" class="tag warn">0</span></div>
+    <div id="pendingList"></div>
+
+    <div class="navtitle">学生 / 项目小组</div>
+    <div id="students" class="students"></div>
+    <button style="width:100%;margin-top:6px" id="btnAdd">＋ 新建评价档案</button>
+    <button class="danger" style="width:100%;margin-top:6px" id="btnDel">删除当前档案</button>
+
+    <hr style="border:0;border-top:1px solid #e8eef2;margin:18px 0">
+    <div class="muted" style="font-size:12px">TPACK 教学评价<br>教师引导 · 学生主导 · AI 辅助</div>
+    <p class="foot">本地原型：数据保存在当前浏览器。学生作业经「提交作业」写入同一浏览器的交接区，教师端刷新即可接收；跨设备请用作业包导入。</p>
+  </aside>
+
+  <section>
+    <div class="panel">
+      <div class="row spread">
+        <div>
+          <div class="eyebrow">INDIVIDUAL LEARNING PROFILE</div>
+          <h2 id="profile">未选择档案</h2>
+        </div>
+        <div class="row no-print">
+          <button id="btnPrint">打印 / 导出 PDF</button>
+          <button id="btnReport">导出评价报告</button>
+        </div>
+      </div>
+      <div id="stages" class="row" style="margin-top:6px"></div>
+      <div class="notice" id="stageNote"></div>
+    </div>
+
+    <div class="cols">
+      <div class="colL">
+        <div class="panel">
+          <div class="row spread">
+            <h3>六维通用能力 · 多阶段叠加</h3>
+            <span class="tag">统一百分制</span>
+          </div>
+          <div class="row no-print" style="margin-bottom:10px">
+            <button class="ghost" id="btnAll">叠加全部阶段</button>
+            <button class="ghost" id="btnSingle">仅当前阶段</button>
+          </div>
+          <div id="legend" class="legend"></div>
+          <div id="radar"></div>
+          <p class="foot">半透明区域表示不同节点的能力表现；证据不足的维度留空，不以零分代替。</p>
+        </div>
+        <div class="panel">
+          <h3>五节点能力变化记录</h3>
+          <div id="history" style="overflow:auto"></div>
+          <div id="trend" style="margin-top:10px"></div>
+          <p class="foot">同一量规下比较同一维度；不同任务的证据覆盖范围可能影响可比性。</p>
+        </div>
+      </div>
+
+      <div class="colR">
+        <!-- 学生作业 · 证据链 -->
+        <div class="panel">
+          <div class="row spread">
+            <h3>学生作业 · 证据链</h3>
+            <span class="tag" id="subTag">未接收</span>
+          </div>
+          <div id="subChain">
+            <div class="empty">还没有接收学生作业。<br>学生在智能体里点「提交作业」后，点左上角「接收学生作业」。</div>
+          </div>
+        </div>
+
+        <!-- 本节点 · 学习证据 -->
+        <div class="panel">
+          <div class="row spread">
+            <h3>本节点 · 学习证据</h3>
+            <span class="tag" id="evidenceCount">0 份</span>
+          </div>
+          <div class="drop" id="drop">
+            <b>拖入或选择文件</b> · 图片、PDF、Word、文本都行，不限制大小
+            <div style="margin-top:8px">
+              <button id="btnPick" class="ghost">选择文件</button>
+            </div>
+            <input type="file" id="files" multiple hidden
+              accept=".md,.txt,.pdf,.jpg,.jpeg,.png,.webp,.gif,.html,.csv,.json,.docx,.doc,.pptx,.zip">
+          </div>
+          <div id="fileList" style="margin-top:10px"></div>
+          <div id="imgAnalysis"></div>
+          <div class="field">
+            <label>补充证据 / 摘录（可粘贴文本）</label>
+            <textarea id="evidence" rows="4" placeholder="例如：课堂观察、展板说明、学生口述、原始分析稿…"></textarea>
+          </div>
+          <p class="foot">图片会在本机做基础解析：尺寸、主色板、明度与色数，作为视觉类维度的旁证；不做文字识别，文字内容请复制到上方摘录。</p>
+        </div>
+
+        <!-- 六维能力评价 -->
+        <div class="panel">
+          <div class="row spread">
+            <h3>六维能力评价</h3>
+            <span id="status" class="tag">待评价</span>
+          </div>
+          <div class="row spread" style="margin:6px 0 4px">
+            <div>
+              <small>等权能力均分（已评项）</small>
+              <div id="avg" class="big">—</div>
+            </div>
+            <div id="coverage" class="muted" style="text-align:right;font-size:12px"></div>
+          </div>
+          <div id="aiBox" class="notice" style="display:none">
+            <div class="row spread" style="margin-bottom:6px">
+              <b style="font-size:12.5px">AI 初评 · 六维差异说明</b>
+              <span class="tag ok" id="aiStamp">本地规则引擎</span>
+            </div>
+            <div id="aiSummary" style="font-size:12px;line-height:1.8"></div>
+            <div class="row" style="margin-top:9px">
+              <button class="ghost" id="btnReAnalyze">重新分析</button>
+              <button class="ghost" id="btnAdopt">采用 AI 建议分</button>
+            </div>
+          </div>
+          <div class="row" style="margin:10px 0 2px" id="aiRow">
+            <button class="ghost" id="btnAnalyze">智能分析 · 给出六维建议</button>
+            <span class="muted" id="aiHint" style="font-size:11.5px">依据学生提交的文案与证据，给出六个不同的建议分</span>
+          </div>
+          <div id="scoreFields"></div>
+          <div class="row" style="margin-top:12px">
+            <button id="btnDraft">保存草稿</button>
+            <button class="primary" id="btnConfirm">教师确认评价</button>
+          </div>
+        </div>
+
+        <!-- 一生一策 · 教师建议 + 发送 -->
+        <div class="panel">
+          <div class="row spread">
+            <h3>一生一策 · 教师建议</h3>
+            <span class="tag" id="sentTag">未发送</span>
+          </div>
+          <div id="diagnosis" class="notice" style="margin-top:10px">暂无评分。先接收作业并给出评分。</div>
+          <div class="field">
+            <label>AI 辅助建议 <span class="muted" style="font-weight:400">仅教师可见，不发送给学生</span></label>
+            <textarea id="advice" rows="3" placeholder="由智能分析生成，可自行增删"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>教师建议 <span class="muted" style="font-weight:400">这一段会发送到学生收件箱</span></label>
+            <textarea id="teacher" rows="5" placeholder="肯定什么、提醒什么、下一次看什么；也可以写明确问题与指导措施。"></textarea>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="primary" id="btnSend">发送到学生收件箱 →</button>
+            <span class="muted" id="sendHint" style="font-size:11.5px">只发送教师建议；AI 辅助建议留在教师端。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlgPending">
+  <h3>接收学生作业</h3>
+  <p class="muted" style="font-size:12.5px">同一浏览器里学生提交的作业会自动出现在这里；也可以导入学生下载的作业包。</p>
+  <div id="dlgList" style="max-height:52vh;overflow:auto;margin-top:10px"></div>
+  <div class="acts">
+    <button id="dlgImport">导入作业包…</button>
+    <button class="primary" id="dlgClose">关闭</button>
+  </div>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   WM-T · 教师评审台
+   ============================================================ */
+const DIMS=[
+  ['专业基础知识','品牌设计原理、专业术语与规范的理解及正确运用'],
+  ['品牌理念与策略','品牌价值、文化内涵、受众需求、定位及策略逻辑'],
+  ['设计审美与视觉表达','形式美感、色彩字体、构图及视觉语言的适切性'],
+  ['标志与系统设计能力','标志创意与识别性、视觉一致性、系统构建及规范意识'],
+  ['分析判断与创新思维','证据核验、方案比较、独立判断、原创思考与反思'],
+  ['设计实践与综合应用','任务执行、设计转化、情境适配及实际应用可行性']
+];
+const STAGES=[['WM-01','品牌价值提炼'],['WM-02','品牌定位分析'],['WM-03','品牌视觉识别系统设计'],['WM-04','品牌情境验证'],['FINAL','结课综合评价']];
+const COLORS=['#3575ba','#29a28c','#d79b35','#9464bd','#dc5f66'];
+const LS_T='wm-t-local-v2';
+const LS_BUS='wm.handoff.v1';
+
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:null;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const nowStr=()=>{const d=new Date();const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;};
+let toastT=null;
+function toast(m){
+  const t=$('#toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600);
+}
+
+/* ---------- 状态 ---------- */
+const emptyRec=()=>({scores:Array(6).fill(null),aiScores:null,aiSummary:'',aiAdvice:'',evidence:'',files:[],teacher:'',status:'待评价',versions:[],sub:null,sentAt:''});
+const mkStudent=(name,type)=>(
+  {id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),name,type:type||'个人',demo:false,
+   records:STAGES.map(()=>emptyRec())}
+);
+let state={className:'品牌形象系统设计',students:[],selected:null,stage:0,syncedIds:[]};
+try{
+  const raw=localStorage.getItem(LS_T);
+  if(raw){ const d=JSON.parse(raw); if(d&&Array.isArray(d.students)) state=Object.assign(state,d); }
+}catch(e){}
+if(!state.students.length) state.students.push(mkStudent('张若昀','个人'));
+if(!state.selected||!state.students.some(s=>s.id===state.selected)) state.selected=state.students[0].id;
+const stu=()=>state.students.find(s=>s.id===state.selected)||state.students[0];
+const rec=()=>stu().records[state.stage];
+
+function persist(){
+  try{ localStorage.setItem(LS_T,JSON.stringify(state)); }
+  catch(e){
+    /* 配额不足：丢掉缩略图再存一次 */
+    try{
+      state.students.forEach(s=>s.records.forEach(r=>r.files.forEach(f=>{ f.thumb=''; })));
+      localStorage.setItem(LS_T,JSON.stringify(state));
+      toast('存储空间紧张，已省略部分缩略图');
+    }catch(e2){ toast('浏览器存储不足，请先备份档案'); }
+  }
+}
+
+
+// 独立示例评价档案，不生成真实提交或发送反馈。
+const wmExamples = [{"name": "202****1024", "theme": "广绣", "focus": "针法与纹样层次", "score": 85}, {"name": "202****1025", "theme": "潮绣", "focus": "金线与立体绣面", "score": 78}, {"name": "202****1026", "theme": "粤绣", "focus": "构图与地域纹样", "score": 86}, {"name": "202****1027", "theme": "佛山剪纸", "focus": "镂空与正负形", "score": 84}, {"name": "202****1028", "theme": "潮阳剪纸", "focus": "剪纸叙事与对称", "score": 87}, {"name": "202****1029", "theme": "佛山木版年画", "focus": "套色与版刻肌理", "score": 82}, {"name": "202****1030", "theme": "广彩", "focus": "釉上彩与器型", "score": 90}, {"name": "202****1031", "theme": "石湾陶塑", "focus": "陶塑造型与釉色", "score": 85}, {"name": "202****1032", "theme": "潮州木雕", "focus": "多层镂雕与空间", "score": 93}, {"name": "202****1033", "theme": "广州牙雕", "focus": "雕刻层次与替代材料", "score": 76}, {"name": "202****1034", "theme": "端砚制作技艺", "focus": "石材纹理与实用功能", "score": 84}, {"name": "202****1035", "theme": "香云纱染整技艺", "focus": "染整工序与色泽", "score": 89}, {"name": "202****1036", "theme": "广东醒狮", "focus": "狮头结构与动作", "score": 86}, {"name": "202****1037", "theme": "粤剧", "focus": "角色行当与服饰", "score": 85}, {"name": "202****1038", "theme": "广东音乐", "focus": "乐器组合与节奏", "score": 81}, {"name": "202****1039", "theme": "潮州音乐", "focus": "曲调与演奏场景", "score": 84}, {"name": "202****1040", "theme": "英歌舞", "focus": "队形与动作节奏", "score": 91}, {"name": "202****1041", "theme": "龙舟制作技艺", "focus": "船体结构与协作", "score": 87}, {"name": "202****1042", "theme": "新会葵艺", "focus": "葵叶编织与材料", "score": 85}, {"name": "202****1043", "theme": "西关打铜工艺", "focus": "锤揲肌理与器物", "score": 83}, {"name": "202****1044", "theme": "广式红木家具制作技艺", "focus": "榫卯结构与比例", "score": 86}, {"name": "202****1045", "theme": "潮州工夫茶艺", "focus": "冲泡程序与待客礼仪", "score": 88}, {"name": "202****1046", "theme": "客家山歌", "focus": "唱词与交流场景", "score": 79}, {"name": "202****1047", "theme": "麒麟舞", "focus": "造型与表演动作", "score": 84}, {"name": "202****1048", "theme": "广州榄雕", "focus": "微雕尺度与纹理", "score": 85}, {"name": "202****1049", "theme": "潮州花灯", "focus": "灯架与透光结构", "score": 87}, {"name": "202****1050", "theme": "佛山彩灯", "focus": "扎作与灯光层次", "score": 86}, {"name": "202****1051", "theme": "高州木偶戏", "focus": "操偶动作与角色", "score": 80}, {"name": "202****1052", "theme": "雷州石狗文化", "focus": "石雕造型与地方信俗", "score": 84}, {"name": "202****1053", "theme": "瑶族长鼓舞", "focus": "鼓形与舞蹈节奏", "score": 87}];
+if(!state.wmExamplesV2){
+ const stageTasks=['核验文化本源与主客位线路','验证定位、标志与理念口径','建立视觉识别规范与对照方案','检验载体选品和使用情境','整合全过程证据与结课成果'];
+ wmExamples.forEach((x,i)=>{
+ let st=state.students.find(z=>z.demo&&z.name===x.name);
+ if(!st){st=mkStudent(x.name,'教学案例');state.students.push(st);} st.demo=true;st.type='教学案例';
+ const [f,g]=x.focus.split('与');
+ st.records.forEach((r,j)=>{
+ const base=Math.max(75,x.score-(j===4?0:2+(i+j)%3));
+ const offsets=[((i*7+j*3)%13)-6,6+((i+j)%3),((i*3+j*5)%11)-5,((i*5+j*2)%9)-4,((i*11+j*3)%17)-8,((i*13+j*7)%15)-7];
+ r.scores=offsets.map(v=>clamp(base+v,75,93));
+ let delta=base*6-r.scores.reduce((a,b)=>a+b,0);for(let k=0;delta&&k<300;k++){let z=[0,2,3,4,5,1][k%6],step=Math.sign(delta),n=r.scores[z]+step;if(n>=75&&n<=93){r.scores[z]=n;delta-=step;}}
+ r.aiScores=r.scores.map((v,k)=>clamp(v+((i+j+k)%3)-1,75,93));
+ const weak=DIMS[r.scores.indexOf(Math.min(...r.scores))][0];
+ const stmt='以'+x.theme+'的'+x.focus+'为文化切入点，面向青年文化体验者建立可理解、可参与的文创品牌，将传统文化的形成逻辑转化为当代设计语言。';
+ const core='从'+f+'提取结构规则，以'+(g||x.focus)+'建立识别线索，并通过应用载体检验文化意义是否得到保留。';
+ const w={mi:'品牌以'+x.focus+'为价值依据，强调文化理解先于形式装饰。面向青年受众，以清晰的解释和参与体验建立认同，避免将传统文化简化为表面符号。',bi:'设计材料观察、过程记录和体验活动，围绕'+f+'建立可操作的参与步骤。通过受众反馈比较不同表达方式，并记录修改理由。',vi:'从'+x.focus+'中提取可重复的形态与构成关系，形成标志、辅助图形、字体和色彩的统一规则。选择与文化内容相关的应用载体，检验不同尺寸下的识别效果。'};
+ r.caseSub={topic:x.theme,biz:'文创品牌',sources:[{title:x.theme+'工艺与文化本源资料',source:'待核验资料方向'},{title:x.focus+'观察记录',source:'案例设定'}],dims:[{name:f,score:90-i%8},{name:g||'文化语境',score:80+i%7},{name:'体验与应用',score:72+i%9}],brief:{stmt,core,audience:'青年文化体验者',tone:'地域性 · 当代感',outs:['标志','辅助图形','应用载体']},links:[{emic:f,etic:'文化识别',status:'seen'},{emic:g||x.focus,etic:'参与体验',status:'unseen'},{emic:'文化本源',etic:'传统装饰',status:'misread'}],w,chars:Object.fromEntries(Object.entries(w).map(([k,v])=>[k,v.length]))};
+ r.evidence='';r.status='已评价（案例）';
+ r.aiSummary='本阶段重点：'+stageTasks[j]+'；相对薄弱维度：'+weak+'。';
+ r.aiAdvice='建议围绕'+x.focus+'建立证据、设计决策和应用验证之间的对应表。优先改善'+weak+'，比较两种不同的转译方案，检查品牌理念是否落实到标志及实际载体。评分仅用于教学案例。';
+ r.teacher='本阶段围绕'+x.theme+'开展'+stageTasks[j]+'，建议继续保持对'+x.focus+'的关注，将品牌理念建立在具体文化依据之上，而不是仅以传统元素的外观作为设计理由。当前需要重点加强'+weak+'，请把研究发现逐项对应到设计决策，明确哪些内容来自文化内部的实际使用逻辑，哪些属于受众的外部理解。下一步应选择两种不同的表达方案，分别说明形态、色彩、结构与品牌价值的联系，并记录取舍依据。对于应用部分，建议结合真实尺寸、材料和使用场景进行检验，避免只展示效果图而缺少可行性说明。同时整理资料来源与修改过程，形成能够追溯的证据链。最终提交时应突出个人判断与设计创新，说明方案如何回应文化传承及当代受众需求，并根据反馈完成针对性修订。';
+ });
+ });state.wmExamplesV2=true;state.wmExamplesAdded=true;persist();
+}
+
+
+// 演示档案内容扩充；真实提交优先，来源标签仅为参考。
+if(!state.wmExamplesV3){
+wmExamples.forEach((x,i)=>{
+ const st=state.students.find(z=>z.demo&&z.name===x.name);if(!st)return;
+ const [f,g0]=x.focus.split('与'),g=g0||'使用语境',t=x.theme;
+ const audience=['青年文化体验者','亲子研学家庭','地方文化访客','高校设计学习者'][i%4];
+ const format=(a,k)=>a.map((v,n)=>i%4===1?`${n+1}、${v}`:i%4===3?`${['研究依据','设计判断','实施路径','验证方法','后续调整','应用边界'][n]}：${v}`:v).join(i%4===2?'':'\n\n');
+ st.records.forEach((r,j)=>{const b=r.caseSub;if(!b)return;
+ const common=[`我选择${t}，不是因为它的外观容易辨认，而是希望从${f}和${g}之间的关系理解文化如何形成。面向${audience}，设计需要把原本不容易解释的知识变成可以观察和比较的内容。`,`在资料整理中，我计划区分文化内部的使用理由与外部受众的第一印象。不能把所有传统图案直接当作品牌符号，需要说明每一种选择的依据，并保留不适合转译的内容。`];
+ const tail=[`实际呈现时先做小范围的纸面测试，再根据阅读顺序、识别距离与使用条件修改。每次调整都保留前后版本，避免只用最终效果说明设计合理。`,`我希望最后的成果不仅有统一的外观，还能够说明${t}与当地生活之间的联系。对于没有可靠资料支持的解释，暂时保留为待核验问题，不把推测写成文化事实。`];
+ b.brief.audience=audience;
+ b.brief.stmt=format([...common,`品牌的核心定位是以${f}作为识别入口，以${g}作为叙事线索，建立面向${audience}的文化体验系统。通过信息分层让第一次接触的人先理解基本概念，再逐渐了解制作或表演背后的关系。`,`品牌接触点包括入门说明卡、主题展示、体验记录和可持续使用的文创载体。选品不追求数量，而要判断产品能否承担文化解释功能，并比较不同方案的成本和使用便利性。`,...tail]);
+ const specific={mi:[`理念识别首先要回答为什么做这个品牌。我把${f}看作研究入口，而不是可以任意替换的装饰素材。品牌主张应当体现文化持有者的经验，同时为新受众提供理解路径。`,`语言口径分为简短主张、展板解释与活动说明三个层次。简短主张用于快速识别，解释文字交代${g}的文化背景，活动说明则引导参与者提出问题并记录自己的理解。`],bi:[`行为识别从参与流程出发，设置观察${f}、比较材料或动作、记录发现、交流判断四个步骤。每一步都有明确的任务和输出，避免体验活动只剩拍照打卡。`,`展陈可以安排入口说明、过程观察和成果交流三个区域。针对${audience}设计不同难度的任务卡，并收集对${g}的理解反馈，检查活动是否真的帮助受众认识文化。`],vi:[`视觉识别尝试把${f}转化为可重复的构成规则，先画结构草图，再比较疏密、比例、轮廓和留白。标志不直接复制传统物件，而应体现经过分析的结构关系。`,`辅助图形围绕${g}建立变化规则，字体和色彩根据阅读场景选择。应用到说明卡、展板和包装时，分别检验小尺寸识别、远距离阅读及不同材料上的呈现效果。`]};
+ Object.keys(specific).forEach((k,n)=>{b.w[k]=format([common[n%2],...specific[k],...tail,...(i%3===0?[`下一轮我还会比较${t}的两种表达方向，记录受众对文化信息的理解差异，并说明哪些设计决定需要重新讨论。`]:[])],k);b.chars[k]=ccount(b.w[k]);});
+ b.sources= ['文化本源与地方历史','传承人口述访谈提纲',f+'结构观察',g+'使用场景','馆藏与展陈资料检索','同类品牌视觉比较','材料与工艺记录','受众访谈提纲','地方志检索','应用载体比较','设计草图记录','传播语境分析'].slice(0,6+i%7).map(v=>({title:t+' · '+v,source:'参考研究资料方向（待核验）'}));
+ b.links=[f,g,'传承方式','使用场景','地域记忆','制作或表演过程','材料与工具','参与关系','文化语境'].slice(0,5+i%5).map((v,n)=>({emic:v,etic:['文化识别','参与体验','地方故事','日常应用','情感认同','工艺理解','视觉记忆','共同参与','文化解释'][n],status:['seen','unseen','misread'][(i+n)%3]}));
+ b.origin={};[['stmt',b.brief.stmt],['core',b.brief.core],...Object.entries(b.w)].forEach(([k,v],n)=>{let a=v.split(/(。)/),parts=[];for(let z=0;z<a.length;z+=2){let q=a[z]+(a[z+1]||'');if(q)parts.push({s:q,t:['ai','aifix','fix','stu'][(i+n+Math.floor(z/2))%4]});}b.origin[k]=parts;});
+ if(!r.evidence&&i%4!==0)r.evidence=[`参考学生口述：我想先解释${f}，再决定标志的形式。`,`参考课堂观察：学生能结合${g}说明方案取舍，仍需补充资料依据。`,`参考展板讲解记录：信息层次较清晰，能够说明${t}的研究方向；建议增加应用对照。`].slice(0,1+i%3).join('\n');
+ });});state.wmExamplesV3=true;persist();}
+
+// Reference trajectories are not actual assessments.
+if(!state.wmGrowthV4){
+ state.students.filter(x=>x.demo).forEach((st,i)=>{st.records.forEach((r,j)=>{if(r.sub)return;const target=wmExamples.find(x=>x.name===st.name)?.score||85; r.scores=Array.from({length:6},(_,k)=>clamp(Math.round(target-7+j*1.75+((i*7+k*5)%9)-4+(k===1?3:0)+((i+j*3+k)%3)-1),75,93));r.aiScores=r.scores.slice();if(r.caseSub){delete r.caseSub.origin;r.caseSub.sources=[];}r.evidence='';});});state.wmGrowthV4=true;persist();}
+/* ---------- 交接区 ---------- */
+function busRead(){
+  try{ return JSON.parse(localStorage.getItem(LS_BUS)||'[]')||[]; }catch(e){ return []; }
+}
+function busWrite(a){ try{ localStorage.setItem(LS_BUS,JSON.stringify(a)); }catch(e){ toast('写入交接区失败，请检查浏览器存储'); } }
+
+function pendingSubs(){
+  const all=busRead().filter(m=>m.type==='submit');
+  const seen=new Set(state.students.map(s=>s.name));
+  return all.filter(m=>m.payload&&m.payload.student);
+}
+
+/* ============================================================
+   智能分析
+   ============================================================ */
+const TERMS={
+  pro:['主位','客位','转译','识别','系统','规范','量规','符号','语义','结构','叙事','受众','定位','品牌资产','一致性','视觉语言','文化持有者','田野','证据'],
+  brand:['价值主张','定位','受众','品牌核心','气质','差异化','品牌资产','主张','承诺'],
+  vis:['色彩','字体','图形','构图','比例','版式','辅助图形','标志','导视','包装','动效','纹样','留白','层级','色值','材质'],
+  sys:['系统','规范','一致性','延展','模板','导视','标准字','应用','组合','变体','组件','栅格','延展性'],
+  act:['流程','档案','公开','记录','可核验','执行','工序','记录制','参与者','留存','编码','可追溯','落地']
+};
+function hitCount(text,list){ let n=0; list.forEach(w=>{ let i=0; while((i=text.indexOf(w,i))>=0){ n++; i+=w.length; } }); return n; }
+function ccount(s){ try{ return String(s||'').replace(/[\s\p{P}\p{S}]/gu,'').length; }catch(e){ return String(s||'').replace(/\s/g,'').length; } }
+
+function analyze(sub){
+  sub=sub||{};
+  const w=sub.w||{}, c=sub.chars||{}, b=sub.brief||{};
+  const text=[w.mi,w.bi,w.vi,b.stmt,b.core,(sub.evidenceText||'')].join(' ');
+  const links=sub.links||[];
+  const misread=links.filter(l=>l.status==='misread').length;
+  const seen=links.filter(l=>l.status==='seen').length;
+  const unseen=links.filter(l=>!l.status||l.status==='unseen').length;
+  const srcN=(sub.sources||[]).length;
+  const outsN=(b.outs||[]).length;
+  const quotes=(text.match(/「[^」]{2,30}」/g)||[]).length;
+  const hedges=(text.match(/但|然而|尚未|不一定|可能|局限|反例|需要核验|不能|风险/g)||[]).length;
+  const imgs=sub.images||[];
+  let palette=0; imgs.forEach(i=>{ palette=Math.max(palette,((i.analysis||{}).colors||[]).length); });
+  const tPro=hitCount(text,TERMS.pro), tBrand=hitCount(text,TERMS.brand),
+        tVis=hitCount(text,TERMS.vis), tSys=hitCount(text,TERMS.sys),
+        tAct=hitCount(text,TERMS.act);
+  const chars=(c.mi||0)+(c.bi||0)+(c.vi||0);
+
+  const s=[];
+  s[0]=56+Math.min(14,tPro*1.5)+Math.min(6,srcN*1.5)+(ccount(b.core)>=60?4:0)+(quotes>=3?3:0);
+  s[1]=55+(ccount(b.stmt)?8:0)+(b.audience?4:0)+(b.tone?2:0)+Math.min(8,outsN*1.5)+Math.min(7,tBrand*1.2);
+  s[2]=54+Math.min(11,tVis*1.5)+Math.min(7,Math.round((c.vi||0)/45))+Math.min(8,imgs.length*4)+Math.min(5,palette);
+  s[3]=55+Math.min(11,tSys*3)+Math.min(7,outsN*1.5)+Math.min(6,Math.round((c.mi||0)/55))+(links.length>=4?4:0);
+  s[4]=56+Math.min(9,misread*3)+Math.min(7,hedges)+Math.min(5,quotes*1.5)+Math.min(7,Math.round((c.bi||0)/55))+(seen?2:0);
+  s[5]=55+Math.min(9,Math.round((c.bi||0)/50))+Math.min(8,tAct*2)+Math.min(5,Math.round((c.vi||0)/70))+(links.length>=3?3:0)+(imgs.length?2:0);
+  for(let i=0;i<6;i++) s[i]=clamp(Math.round(75+(s[i]-54)*0.46),75,93);
+  const used=new Set();
+  for(let i=0;i<6;i++){
+    const base=s[i];
+    const choices=Array.from({length:19},(_,j)=>75+j).filter(v=>!used.has(v)).sort((a,b)=>Math.abs(a-base)-Math.abs(b-base)||a-b);
+    s[i]=choices[0];used.add(s[i]);
+  }
+
+  const weakestIdx=s.indexOf(Math.min.apply(null,s));
+  const bestIdx=s.indexOf(Math.max.apply(null,s));
+  const summary=[
+    `依据：${srcN} 条纳入资料、${links.length} 条主客位线路（已被看见 ${seen} · 尚未被看见 ${unseen} · 被简化或误读 ${misread}），MI/BI/VI 共 ${chars} 字。`,
+    `文本检出专业术语 ${tPro} 处、品牌与定位表述 ${tBrand} 处、视觉语言表述 ${tVis} 处、系统与规范表述 ${tSys} 处、可核验动作 ${tAct} 处。`,
+    `六维差异来自证据结构而不是整体印象：${DIMS[bestIdx][0]} 有最直接的文本与线路支撑（${s[bestIdx]}）；${DIMS[weakestIdx][0]} 的支撑最少（${s[weakestIdx]}）${imgs.length?`；${imgs.length} 张图像（主色 ${palette} 色）只对视觉与系统维度加分`:'；没有图像证据，视觉维度仅依据文字描述'}。`
+  ].join('');
+
+  const advice=[
+    `优势：${DIMS[bestIdx][0]}是这位学生目前最扎实的一维，${links.length} 条线路与${srcN} 条资料能对上。`,
+    misread?`问题：有 ${misread} 条线路停在「被简化或误读」的客位印象上，没有回到主位事实，第 5 维因此被拉开差距。`:`问题：线路状态标注偏少，主客位之间的落差还没有被显式检验。`,
+    `下一步：把 ${DIMS[weakestIdx][0]} 补上可核验的证据——具体是谁、在什么条件下、怎么做；再把其中一条线路写成一句可以被反驳的主张。`
+  ].join('\n');
+
+  const basis=[];
+  basis[0]=`术语 ${tPro} 处 · 资料 ${srcN} 条`;
+  basis[1]=`命题${ccount(b.stmt)?'完整':'缺失'} · 产出 ${outsN} 项`;
+  basis[2]=`视觉表述 ${tVis} 处 · 图像 ${imgs.length} 张`;
+  basis[3]=`系统表述 ${tSys} 处 · 线路 ${links.length} 条`;
+  basis[4]=`误读 ${misread} 条 · 限定表述 ${hedges} 处`;
+  basis[5]=`动作 ${tAct} 处 · 字数 ${chars}`;
+
+  return {scores:s,basis,summary,advice,signals:{srcN,links:links.length,seen,unseen,misread,chars,imgs:imgs.length,palette,quotes,hedges,tPro,tBrand,tVis,tSys,tAct}};
+}
+
+/* ============================================================
+   渲染
+   ============================================================ */
+function maskStudent(v){v=String(v||'');return /^\d{7,}$/.test(v)?v.slice(0,3)+'****'+v.slice(-4):v;}
+function render(){
+  const s=stu(), r=rec();
+  $('#className').value=state.className||'';
+  $('#mode').textContent=r.sub?'已接收作业 · '+shortAt(r.sub.at):'本地教学档案';
+  $('#profile').textContent=maskStudent(s.name)+' · '+s.type+'评价档案';
+
+  $('#students').innerHTML=state.students.map(x=>{
+    const rr=x.records[state.stage];
+    return `<button class="${x.id===s.id?'active':''}" data-id="${esc(x.id)}">${esc(maskStudent(x.name))}
+      </button>`;
+  }).join('');
+  $$('#students button').forEach(b=>b.onclick=()=>{ state.selected=b.dataset.id; persist(); render(); });
+
+  $('#stages').innerHTML=STAGES.map((x,i)=>{
+    const rr=s.records[i];
+    return `<button class="stage ${i===state.stage?'active':''}" data-stage="${i}">
+      <b>${x[0]}</b><small>${x[1]}</small><small>${esc(rr.status||'待评价')}</small></button>`;
+  }).join('');
+  $$('#stages [data-stage]').forEach(b=>b.onclick=()=>{ state.stage=+b.dataset.stage; persist(); render(); });
+
+  $('#stageNote').textContent=state.stage===4
+    ?'综合性评价：汇总四份过程证据及结课展板，重新评价六维能力。'
+    :'过程性评价：根据本节点学生提交的文案与证据，使用统一六维能力量规。';
+
+  ['evidence','advice','teacher'].forEach(k=>{ $('#'+k).value=r[k]||''; });
+  $('#advice').value=r.aiAdvice||r.advice||'';
+  $('#status').textContent=r.status||'待评价';
+  $('#status').className='tag'+(r.status==='教师已确认'?' ok':'');
+
+  renderSub(r);
+  renderFiles(r);
+  renderScores(r);
+  renderPending();
+  refresh();
+}
+
+function shortAt(a){ return String(a||'').replace('T',' ').slice(5,16); }
+
+/* 作业原文 · 按来源标注（红＝AI 写入，绿＝学生改写，黑＝学生自己写） */
+function ogFrameish(t){
+  return /(^|\n)\s*[123]\s*[^\n]{0,16}(写清主位事实|认客位入口|给出价值主张|谁做|做什么|留下什么证据|提取可画出来的形|注明它来自哪条线路|按「)/.test(String(t||''));
+}
+function ogSegs(list,text){
+  const arr=(list||[]).filter(g=>g&&g.s);
+  if(!arr.length) return null;
+  const joined=arr.map(g=>g.s).join('');
+  if(joined.replace(/\s/g,'')!==String(text||'').replace(/\s/g,'')) return null;
+  return arr;
+}
+function ogMix(arr){
+  let ai=0,stu=0,fix=0;
+  arr.forEach(g=>{ const n=ccount(g.s); if(g.t==='ai') ai+=n; else if(g.t==='fix') fix+=n; else stu+=n; });
+  return {ai,stu,fix};
+}
+function ogSection(title,text,segs,note){
+  const t=String(text||'');
+  let cls='stu', lab='学生原文';
+  if(segs){
+    const m=ogMix(segs);
+    if(m.fix>0||(m.ai>0&&m.stu>0)){ cls='fix'; lab='学生改写'; }
+    else if(m.ai>0||m.stu===0){ cls='ai'; lab='AI 写入'; }
+  }
+  const body=segs
+    ? segs.map(g=>'<span class="og-'+(g.t==='aifix'?'ai':g.t==='ai'?'ai':(g.t==='fix'?'fix':'stu'))+'">'+esc(g.s)+'</span>').join('')
+    : esc(t||'未填写');
+  return '<div class="ogsec '+cls+'">'
+    +'<div class="ogsh"><b>'+esc(title)+'</b><span class="ogt '+cls+'">'+lab+'</span>'
+    +(note?'<span class="ogn">'+esc(note)+'</span>':'')
+    +'<em>'+ccount(t)+' 字</em></div>'
+    +'<p class="ogst">'+body+'</p></div>';
+}
+function originBlock(sub,actual=true){
+  const b=sub.brief||{}, w=sub.w||{}, og=sub.origin||{};
+  const stmtText=b.stmt||'', coreText=b.core||'';
+  const sStmt=ogSegs(og.stmt,stmtText), sCore=ogSegs(og.core,coreText);
+  let h='<div class="ogbox"><div class="og-h"><b>作业原文 · 按来源标注</b>'
+    +'<span class="ogy"><i class="ogi ai"></i>AI 写入<i class="ogi fix"></i>学生改写<i class="ogi stu"></i>学生自己写</span></div>';
+  if(stmtText) h+=ogSection('品牌命题',stmtText,sStmt,false);
+  if(coreText) h+=ogSection('核心概念',coreText,sCore,false);
+  h+=ogSection('MI 理念识别',w.mi,ogSegs(og.mi,w.mi),ogFrameish(w.mi)?'含系统 1·2·3 框架':'');
+  h+=ogSection('BI 行为识别',w.bi,ogSegs(og.bi,w.bi),ogFrameish(w.bi)?'含系统 1·2·3 框架':'');
+  h+=ogSection('VI 视觉识别',w.vi,ogSegs(og.vi,w.vi),ogFrameish(w.vi)?'含系统 1·2·3 框架':'');
+  h+='</div>';
+  return actual?h:h.replace(/<span class="ogt [^"]+">.*?<\/span>/g,'').replace(/<span class="ogy">.*?<\/span>/g,'');
+}
+
+function courseEvidence(){
+ let d;try{d=JSON.parse(localStorage.getItem('wm.teaching.v2')||'{}')}catch(e){d={}}
+ const a=(d.answers||[]).filter(x=>String(x.name||'').trim()===String(stu().name||'').trim());
+ const tasks=d.tasks||[];const rows=a.map(x=>({x,t:tasks.find(t=>t.id===x.task)})).filter(z=>state.stage===4||Number(z.t?.stage||0)===state.stage);
+ return '<div class="ogbox"><b>'+ (state.stage===4?'FINAL · 四阶段课中作业汇总':'本阶段 · 课中作业')+'</b><p class="muted">'+rows.length+' 份实际提交记录</p>'+rows.map(({x,t})=>'<div class="ogsec"><b>'+esc(t?.title||x.task)+'</b><p class="ogst">'+esc(x.text||'无文字说明')+'</p><div class="muted">附件：'+(x.images||[]).length+' 张 · '+esc(shortAt(x.at))+'</div></div>').join('')+'</div>';
+}
+function renderSub(r){
+  const box=$('#subChain');
+  const sub=r.sub||r.caseSub;
+  $('#subTag').textContent=sub?(r.sub?('已接收 · '+shortAt(sub.at)):'参考档案'):'未接收';
+  $('#subTag').className='tag'+(sub?' ok':'');
+  if(!sub){
+    box.innerHTML='<div class="empty">还没有接收学生作业。<br>学生在智能体里点「提交作业」后，点左上角「接收学生作业」。</div>'+courseEvidence();
+    return;
+  }
+  const b=sub.brief||{}, w=sub.w||{}, c=sub.chars||{};
+  const links=sub.links||[];
+  const stName={seen:'已被看见',unseen:'尚未被看见',misread:'被简化或误读'};
+  let h='<div class="chain">';
+  h+=`<div class="ch-node"><div class="ch-dot">1</div><div class="ch-b">
+    <div class="ch-t">研究主题与方向 <em>${esc(shortAt(sub.at))}</em></div>
+    <div class="ch-c"><b>${esc(sub.topic||'—')}</b>　·　方向 ${esc(sub.biz||'—')}</div></div></div>`;
+
+  h+=`<div class="ch-node"><div class="ch-dot">2</div><div class="ch-b">
+    <div class="ch-t">纳入的资料 <em>${(sub.sources||[]).length} 条</em></div>
+    <div class="ch-c">`+((sub.sources||[]).map(x=>
+        `<div>· ${esc(x.title)} <span style="color:#8ba0ab">（${esc(x.source||'—')}）</span></div>`).join('')||'未提供')
+    +`</div></div></div>`;
+
+  h+=`<div class="ch-node"><div class="ch-dot">3</div><div class="ch-b">
+    <div class="ch-t">转译优先级 <em>${(sub.dims||[]).length} 项</em></div>
+    <div class="kwlist">`+((sub.dims||[]).map(d=>`<span>${esc(d.name)}${d.score?' '+esc(d.score):''}</span>`).join('')||'—')
+    +`</div></div></div>`;
+
+  h+=`<div class="ch-node"><div class="ch-dot">4</div><div class="ch-b">
+    <div class="ch-t">品牌命题 <em>${ccount(b.stmt)} 字</em></div>
+    <div class="ch-c">${esc(b.stmt||'未填写')}</div>
+    <div class="ch-c" style="margin-top:5px;color:#607783">受众 ${esc(b.audience||'—')}　·　气质 ${esc(b.tone||'—')}　·　产出 ${esc((b.outs||[]).join('、')||'—')}</div>
+    </div></div>`;
+
+  h+=`<div class="ch-node"><div class="ch-dot">5</div><div class="ch-b">
+    <div class="ch-t">主客位线路 <em>${links.length} 条</em></div>
+    <div class="routelist">`+(links.map(l=>
+        `<div>${esc(l.emic||'—')}<i>——→</i>${esc(l.etic||'—')} <span class="st ${l.status||'unseen'}">${stName[l.status]||'尚未被看见'}</span></div>`
+      ).join('')||'—')
+    +`</div></div></div>`;
+
+  [['MI 理念识别',w.mi,c.mi],['BI 行为识别',w.bi,c.bi],['VI 视觉识别',w.vi,c.vi]].forEach((x,i)=>{
+    h+=`<div class="ch-node"><div class="ch-dot">${6+i}</div><div class="ch-b">
+      <div class="ch-t">${x[0]} <em>${x[2]||0} 字</em></div>
+      <div class="ch-c scroll">${esc(x[1]||'未填写')}</div></div></div>`;
+  });
+
+  h+='</div>';
+  h+=originBlock(sub,!!r.sub); if(!r.sub) h+='<div class="muted">参考档案：内容及来源标注均为演示数据，非实际学生提交。</div>';
+  if((sub.images||[]).length){
+    h+='<div class="imgbox">'+sub.images.map(im=>
+      `<figure><img src="${im.thumb}" alt="${esc(im.name)}"><figcaption>${esc(im.name)}</figcaption></figure>`).join('')+'</div>';
+  }
+  box.innerHTML=h+courseEvidence();
+}
+
+function renderFiles(r){
+  $('#evidenceCount').textContent=(r.files||[]).length+' 份';
+  $('#fileList').innerHTML=(r.files||[]).map((f,i)=>{
+    const a=f.analysis;
+    const meta=[f.size?Math.round(f.size/1024)+' KB':'', a?`${a.w}×${a.h}`:''].filter(Boolean).join(' · ');
+    return `<div class="file">
+      <span class="nm">${esc(f.name)}<br><small>${meta}</small></span>
+      ${f.url?`<button data-fileopen="${i}">打开</button>`:''}
+      ${f.text?`<button data-text="${i}">文本</button>`:''}
+      <button data-del="${i}">移除</button></div>`;
+  }).join('') || '<p class="foot">还没有上传文件。学生下载的 PNG 线路图可以直接拖进来。</p>';
+
+  $$('#fileList [data-del]').forEach(b=>b.onclick=()=>{
+    r.files.splice(+b.dataset.del,1); persist(); render(); toast('已移除');
+  });
+  $$('#fileList [data-fileopen]').forEach(b=>b.onclick=()=>{
+    const f=r.files[+b.dataset.fileopen];
+    const w=window.open(f.url||f.thumb,'_blank');
+    if(!w) toast('浏览器拦截了新窗口');
+  });
+  $$('#fileList [data-text]').forEach(b=>b.onclick=()=>{
+    const f=r.files[+b.dataset.text];
+    const d=$('#dlgPending');
+    $('#dlgList').innerHTML=`<div style="font-size:12px"><b>${esc(f.name)}</b><pre style="white-space:pre-wrap;font-size:11.5px;background:#fafcfc;padding:10px;border-radius:8px;max-height:50vh;overflow:auto">${esc(f.text)}</pre></div>`;
+    d.showModal();
+  });
+
+  const imgs=(r.files||[]).filter(f=>f.analysis);
+  $('#imgAnalysis').innerHTML=imgs.length?('<div style="margin:8px 0 2px;font-size:11.5px;color:#587282;font-weight:600">图像解析</div>'
+    +imgs.map(f=>{
+      const a=f.analysis;
+      return `<div class="file" style="align-items:flex-start">
+        <span class="nm"><b style="font-weight:600">${esc(f.name)}</b><br>
+        <small>${a.w}×${a.h} · 宽高比 ${a.ratio} · 平均明度 ${a.lum}% · ${a.colors.length} 个主色</small>
+        <div class="swatches">${a.colors.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
+        <small style="display:block;margin-top:4px">${a.note}</small></span></div>`;
+    }).join('')):'';
+}
+
+function renderScores(r){
+  const ai=r.aiScores;
+  $('#aiBox').style.display=ai?'block':'none';
+  $('#aiRow').style.display=ai?'none':'flex';
+  if(ai){
+    $('#aiSummary').innerHTML=esc(r.aiSummary||'');
+  }
+  $('#scoreFields').innerHTML=DIMS.map((d,i)=>`
+    <div class="scorerow">
+      <div>
+        <div class="nm">${i+1}. ${d[0]}</div>
+        <div class="ds">${d[1]}</div>
+      </div>
+      <input type="number" min="0" max="100" step="1" value="${r.scores[i]??''}" placeholder="待评"
+        data-score="${i}" title="教师可修改">
+      ${ai&&ai[i]!=null?`<div class="aihint">AI 建议 <b>${ai[i]}</b> 分</div>`:'<div class="aihint"></div>'}
+    </div>`).join('');
+  $$('#scoreFields [data-score]').forEach(inp=>{
+    inp.oninput=()=>{
+      const v=inp.value===''?null:clamp(Math.round(Number(inp.value)),0,100);
+      r.scores[+inp.dataset.score]=v;
+      r.status='待审核';
+      persist(); refresh();
+      $('#status').textContent=r.status;
+      $('#status').className='tag';
+    };
+  });
+  $('#sentTag').textContent=r.sentAt?('已发送 · '+shortAt(r.sentAt)):'未发送';
+  $('#sentTag').className='tag'+(r.sentAt?' ok':'');
+}
+
+function renderPending(){
+  const pend=pendingSubs();
+  const unread=pend.filter(m=>!m.read);
+  $('#pendingN').textContent=unread.length;
+  $('#pendingTag').textContent=unread.length;
+  $('#pendingList').innerHTML=unread.length?unread.slice().reverse().slice(0,8).map(m=>{
+    const p=m.payload;
+    return `<button style="width:100%;text-align:left;margin-bottom:6px" data-load="${esc(m.id)}">
+      ${esc(p.student)}<br><small>${esc((p.topic||'').slice(0,12))} · ${shortAt(m.at)}</small></button>`;
+  }).join(''):'<p class="foot">暂无新作业 · 点上方按钮可重新载入</p>';
+  $$('#pendingList [data-load]').forEach(b=>b.onclick=()=>loadSubmission(b.dataset.load));
+  $('#btnSync').onclick=openPending;
+  $('#dlgList').innerHTML=pend.length?pend.slice().reverse().map(m=>{
+    const p=m.payload;
+    return `<div class="file"><span class="nm"><b style="font-weight:600">${esc(p.student)}</b> · ${esc(p.topic||'')}<br>
+      <small>${shortAt(m.at)} · ${(p.sources||[]).length} 资料 · ${(p.links||[]).length} 线路 · ${(p.chars?p.chars.mi+p.chars.bi+p.chars.vi:0)} 字</small></span>
+      <button data-imp="${esc(m.id)}">载入</button></div>`;
+  }).join(''):'<div class="empty">交接区里没有新作业。</div>';
+  $$('#dlgList [data-imp]').forEach(b=>b.onclick=()=>{ loadSubmission(b.dataset.imp); $('#dlgPending').close(); });
+}
+
+function openPending(){ renderPending(); $('#dlgPending').showModal(); }
+
+/* ---------- 载入作业 ---------- */
+function loadSubmission(id){
+  const m=busRead().find(x=>x.id===id);
+  if(!m||!m.payload){ toast('找不到这份作业'); return; }
+  const p=m.payload;
+  let s=state.students.find(x=>x.name===p.student);
+  if(!s){ s=mkStudent(p.student,'个人'); state.students.push(s); }
+  const idx=stageIndexOf(p.stage);
+  state.selected=s.id; state.stage=idx;
+  const r=s.records[idx];
+  const sameSubmitted=r.sub&&r.sub.at===p.at;
+  const locked=r.status==='教师已确认'&&sameSubmitted;
+  r.sub=p;
+  r.evidence=p.evidenceText||'';
+  if(!locked){
+    r.aiScores=null; r.aiSummary=''; r.aiAdvice='';
+    r.scores=Array(6).fill(null);
+    r.status='待评价'; r.sentAt='';
+  }
+  m.read=true;
+  busWrite(busRead().map(x=>x.id===id?Object.assign({},x,{read:true}):x));
+  persist();
+  render();
+  if(!locked){ runAnalyze(true); toast('已接收 '+p.student+' 的作业，并生成 AI 初评'); }
+  else toast('这份作业已确认评价，保留原有分数与意见');
+}
+function stageIndexOf(name){
+  const i=STAGES.findIndex(x=>x[0]===name||x[1]===name);
+  return i<0?0:i;
+}
+
+function runAnalyze(silent){
+  const r=rec();
+  if(!r.sub){ toast('先接收学生作业再分析'); return; }
+  /* 教师补传的图片同样计入视觉与系统维度的旁证 */
+  const extra=(r.files||[]).filter(f=>f.analysis).map(f=>({name:f.name,analysis:f.analysis}));
+  const target=Object.assign({},r.sub,{images:(r.sub.images||[]).concat(extra)});
+  const a=analyze(target);
+  r.aiScores=a.scores.slice();
+  r.aiSummary=a.summary;
+  r.aiAdvice=a.advice;
+  r.aiBasis=a.basis;
+  if(!r.scores.some(v=>v!==null)) r.scores=a.scores.slice();
+  r.status=r.status==='教师已确认'?'待审核':r.status;
+  persist(); render();
+  if(!silent) toast('已给出六维建议分：'+a.scores.join(' / '));
+}
+
+/* ---------- 刷新派生视图 ---------- */
+let overlay=null;
+function refresh(){
+  const r=rec(), s=stu();
+  const vals=r.scores.filter(v=>v!==null);
+  $('#avg').textContent=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):'—';
+  $('#coverage').innerHTML='已评 '+vals.length+' / 6 项<br><span style="font-size:11px">'+(r.aiScores?'AI 与教师分数可分别追溯':'')+'</span>';
+  drawRadar(); drawHistory();
+  const ranked=r.scores.map((v,i)=>({v,i})).filter(x=>x.v!==null).sort((a,b)=>a.v-b.v);
+  if(ranked.length){
+    const low=ranked[0], high=ranked[ranked.length-1];
+    $('#diagnosis').innerHTML=`相对薄弱：<b>${DIMS[low.i][0]}（${low.v}）</b>　相对突出：<b>${DIMS[high.i][0]}（${high.v}）</b>。
+      指导单应针对薄弱维度给出下一次可观察到的证据要求。`;
+  }else{
+    $('#diagnosis').textContent='暂无评分。先接收作业并给出评分。';
+  }
+}
+function drawRadar(){
+  const s=stu();
+  const sel=overlay??Array.from({length:STAGES.length},(_,i)=>i);
+  $('#legend').innerHTML=STAGES.map((x,i)=>
+    `<span><input type="checkbox" ${sel.includes(i)?'checked':''} data-ov="${i}"><i class="dot" style="background:${COLORS[i]}"></i>${x[0]}</span>`).join('');
+  $$('#legend [data-ov]').forEach(cb=>cb.onchange=()=>{
+    const set=new Set(overlay??Array.from({length:STAGES.length},(_,j)=>j));
+    cb.checked?set.add(+cb.dataset.ov):set.delete(+cb.dataset.ov);
+    overlay=Array.from(set).sort((a,b)=>a-b); drawRadar();
+  });
+  const cx=250,cy=205,R=128;
+  const pt=(i,v)=>[cx+Math.sin(i*Math.PI/3)*R*v/100,cy-Math.cos(i*Math.PI/3)*R*v/100];
+  const poly=v=>DIMS.map((_,i)=>pt(i,v).join(',')).join(' ');
+  let h='<svg viewBox="0 0 500 415" style="width:100%" role="img" aria-label="六维雷达图">';
+  [20,40,60,80,100].forEach(v=>{
+    h+=`<polygon points="${poly(v)}" fill="none" stroke="#dde6ea"/><text x="${cx+4}" y="${cy-R*v/100+3}" font-size="9.5" fill="#93a6b0">${v}</text>`;
+  });
+  DIMS.forEach((d,i)=>{
+    const [x,y]=pt(i,100), [lx,ly]=pt(i,132);
+    h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dde6ea"/>
+        <text x="${lx}" y="${ly+4}" font-size="11.5" text-anchor="middle" fill="#254356">${esc(d[0])}</text>`;
+  });
+  sel.slice().sort((a,b)=>a-b).forEach(j=>{
+    const v=s.records[j].scores,c=COLORS[j];
+    if(v.every(x=>x!==null)) h+=`<polygon points="${v.map((x,i)=>pt(i,x).join(',')).join(' ')}" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="2"/>`;
+    else v.forEach((x,i)=>{ const n=(i+1)%6; if(x!==null&&v[n]!==null){ const a=pt(i,x),b=pt(n,v[n]); h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="1.6"/>`; } });
+    v.forEach((x,i)=>{ if(x!==null){ const [px,py]=pt(i,x); h+=`<circle cx="${px}" cy="${py}" r="3" fill="${c}"><title>${STAGES[j][0]} ${DIMS[i][0]} ${x}</title></circle>`; } });
+  });
+  $('#radar').innerHTML=h+'</svg>';
+}
+function drawHistory(){
+  const s=stu();
+  $('#history').innerHTML='<table><thead><tr><th>能力维度</th>'+STAGES.map(x=>'<th>'+x[0]+'</th>').join('')+'</tr></thead><tbody>'
+    +DIMS.map((d,i)=>'<tr><td>'+d[0]+'</td>'+s.records.map(r=>'<td>'+(r.scores[i]??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const y=v=>152-v*1.3, x=i=>48+i*100;
+  let h='<svg viewBox="0 0 500 195" style="width:100%" role="img" aria-label="能力变化">';
+  [0,25,50,75,100].forEach(v=>{ h+=`<line x1="48" y1="${y(v)}" x2="452" y2="${y(v)}" stroke="#e8eef2"/><text x="40" y="${y(v)+4}" text-anchor="end" font-size="9.5" fill="#8ba0ab">${v}</text>`; });
+  DIMS.forEach((d,i)=>s.records.forEach((r,j)=>{
+    const v=r.scores[i]; if(v===null) return;
+    const nx=s.records[j+1]&&s.records[j+1].scores[i];
+    if(nx!=null) h+=`<line x1="${x(j)}" y1="${y(v)}" x2="${x(j+1)}" y2="${y(nx)}" stroke="${COLORS[i%5]}" stroke-width="1.6"/>`;
+    h+=`<circle cx="${x(j)}" cy="${y(v)}" r="2.8" fill="${COLORS[i%5]}"><title>${d[0]} ${v}</title></circle>`;
+  }));
+  STAGES.forEach((st,i)=>{ h+=`<text x="${x(i)}" y="173" font-size="9.5" text-anchor="middle" fill="#8ba0ab">${st[0]}</text>`; });
+  $('#trend').innerHTML=h+'</svg>';
+}
+
+/* ============================================================
+   文件与图像解析
+   ============================================================ */
+function fileToThumb(file,max){
+  return new Promise(res=>{
+    const img=new Image();
+    const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const w=Math.min(max||880,img.width), h=Math.round(img.height*w/img.width);
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      const ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);
+      res({thumb:c.toDataURL('image/jpeg',0.7),w:img.width,h:img.height});
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(url); res(null); };
+    img.src=url;
+  });
+}
+function analyzeImage(file){
+  return new Promise(res=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{
+      try{
+        const W=180, H=Math.max(1,Math.round(img.height*W/img.width));
+        const c=document.createElement('canvas'); c.width=W; c.height=H;
+        const ctx=c.getContext('2d'); ctx.drawImage(img,0,0,W,H);
+        const d=ctx.getImageData(0,0,W,H).data;
+        const buckets={}; let lum=0, n=0;
+        for(let i=0;i<d.length;i+=4){
+          const r=d[i],g=d[i+1],b=d[i+2],a=d[i+3];
+          if(a<24) continue;
+          lum+=(0.2126*r+0.7152*g+0.0722*b);
+          const key=((r>>5)<<10)|((g>>5)<<5)|(b>>5);
+          if(!buckets[key]) buckets[key]={n:0,r:0,g:0,b:0};
+          const bk=buckets[key]; bk.n++; bk.r+=r; bk.g+=g; bk.b+=b;
+          n++;
+        }
+        const arr=Object.values(buckets).sort((x,y)=>y.n-x.n).slice(0,5)
+          .filter(x=>x.n/n>0.02)
+          .map(x=>{
+            const hex=v=>v.toString(16).padStart(2,'0');
+            return '#'+hex(Math.round(x.r/x.n))+hex(Math.round(x.g/x.n))+hex(Math.round(x.b/x.n));
+          });
+        const lumPct=Math.round(lum/(n||1)/255*100);
+        const ratio=(img.width/img.height).toFixed(2);
+        let note='';
+        if(arr.length<=2) note='主色高度集中，接近单色版式，可能是标志或线稿。';
+        else if(arr.length>=4) note='色彩层次较多，接近完整版式或海报。';
+        else note='色彩克制，接近两到三色系统。';
+        res({w:img.width,h:img.height,ratio,colors:arr,lum:lumPct,note});
+      }catch(e){ res(null); }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(url); res(null); };
+    img.src=url;
+  });
+}
+
+async function addFiles(list){
+  const r=rec();
+  for(const f of Array.from(list||[])){
+    const item={name:f.name,size:f.size,type:f.type||'',thumb:'',analysis:null,text:'',url:''};
+    try{ item.url=URL.createObjectURL(f); }catch(e){}
+    if(/^image\//i.test(f.type)){
+      const t=await fileToThumb(f,900);
+      if(t){ item.thumb=t.thumb; }
+      item.analysis=await analyzeImage(f);
+    }else if(/\.(txt|md|csv|json|html|htm)$/i.test(f.name)){
+      try{ item.text=(await f.text()).slice(0,80000); }catch(e){}
+    }
+    r.files.push(item);
+  }
+  persist();
+  const hadSub=!!r.sub&&r.status!=='教师已确认';
+  render();
+  toast('已加入 '+list.length+' 份证据');
+  if(hadSub) runAnalyze(true);
+}
+
+/* ============================================================
+   操作
+   ============================================================ */
+function saveScores(confirm){
+  const r=rec();
+  if(confirm&&!r.scores.some(v=>v!==null)){ toast('请先录入评分'); return; }
+  r.status=confirm?'教师已确认':'待审核';
+  r.versions.push({time:new Date().toISOString(),scores:r.scores.slice(),aiScores:r.aiScores?r.aiScores.slice():null,status:r.status});
+  persist(); render();
+  toast(confirm?'评价已确认并保存':'草稿已保存');
+}
+function sendFeedback(){
+  const r=rec(), s=stu();
+  if(s.demo){toast('教学案例不可发送为真实学生反馈');return;}
+  if(!r.scores.some(v=>v!==null)){ toast('先给出评分再发送'); return; }
+  const payload={
+    kind:'WM_T_FEEDBACK',v:1,at:new Date().toISOString(),
+    student:s.name,stage:STAGES[state.stage][0]+' '+STAGES[state.stage][1],
+    scores:r.scores.slice(),avg:(r.scores.filter(v=>v!==null).reduce((a,b)=>a+b,0)/r.scores.filter(v=>v!==null).length).toFixed(1),
+    aiAdvice:'',teacherAdvice:r.teacher||'',followNote:'',
+    teacherName:'任课教师'
+  };
+  const bus=busRead().filter(m=>!(m.type==='feedback'&&m.to===s.name&&String(m.payload.stage||'').indexOf(STAGES[state.stage][0])===0));
+  bus.push({id:'fb-'+Date.now(),type:'feedback',at:payload.at,from:'teacher',to:s.name,read:false,payload});
+  if(bus.length>120) bus.splice(0,bus.length-120);
+  busWrite(bus);
+  r.sentAt=payload.at;
+  persist(); render();
+  toast('已发送到 '+s.name+' 的收件箱');
+}
+function exportReport(){
+  const s=stu(), r=rec();
+  const L=[];
+  L.push('# 一生一策 · 评价报告','');
+  L.push('- 学生 / 小组：'+s.name);
+  L.push('- 节点：'+STAGES[state.stage][0]+' '+STAGES[state.stage][1]);
+  L.push('- 生成时间：'+nowStr());
+  if(r.sub){ L.push('- 研究主题：'+(r.sub.topic||'—')); }
+  L.push('','## 一、六维能力评分','');
+  DIMS.forEach((d,i)=>{
+    L.push(`- **${d[0]}**：${r.scores[i]??'—'}${r.aiScores&&r.aiScores[i]!=null?'（AI 建议 '+r.aiScores[i]+'）':''}`);
+  });
+  const vals=r.scores.filter(v=>v!==null);
+  if(vals.length) L.push('- 等权均分：'+(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1));
+  if(r.aiSummary) L.push('','## 二、智能分析','',r.aiSummary);
+  if(r.aiAdvice) L.push('','## 三、AI 辅助建议','',r.aiAdvice);
+  if(r.teacher) L.push('','## 四、教师辅助意见','',r.teacher);
+  if(r.sub&&r.sub.evidenceText) L.push('','## 五、学生提交的文案','',r.sub.evidenceText);
+  const blob=new Blob([L.join('\n')],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='评价报告-'+s.name+'-'+STAGES[state.stage][0]+'.md';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },800);
+  toast('评价报告已下载');
+}
+function backup(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='WM-T-档案备份-'+nowStr().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },800);
+}
+function importPackage(file){
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const d=JSON.parse(fr.result);
+      if(d&&d.kind==='WM01_SUBMISSION'){
+        const bus=busRead();
+        bus.push({id:'sub-imp-'+Date.now(),type:'submit',at:d.at||new Date().toISOString(),from:d.student||'学生',to:'teacher',read:false,payload:d});
+        busWrite(bus); render(); openPending(); toast('作业包已导入');
+      }else if(d&&Array.isArray(d.students)){
+        state=d; persist(); render(); toast('档案已恢复');
+      }else{ toast('无法识别的文件'); }
+    }catch(e){ toast('文件解析失败'); }
+  };
+  fr.readAsText(file);
+}
+
+/* ---------- 绑定 ---------- */
+$('#btnAdd').onclick=()=>{
+  const name=prompt('输入学生姓名、匿名编号或项目小组名称');
+  if(!name||!name.trim()) return;
+  const type=confirm('是否为项目小组档案？确定 = 小组，取消 = 个人')?'小组':'个人';
+  const s=mkStudent(name.trim(),type);
+  state.students.push(s); state.selected=s.id; persist(); render();
+};
+$('#btnDel').onclick=()=>{
+  if(!confirm('删除当前档案及其评价记录？')) return;
+  state.students=state.students.filter(x=>x.id!==stu().id);
+  if(!state.students.length) state.students.push(mkStudent('新建学生'));
+  state.selected=state.students[0].id; persist(); render();
+};
+$('#className').onchange=e=>{ state.className=e.target.value; persist(); };
+$('#btnAnalyze').onclick=()=>runAnalyze(false);
+$('#btnReAnalyze').onclick=()=>runAnalyze(false);
+$('#btnAdopt').onclick=()=>{
+  const r=rec();
+  if(!r.aiScores){ toast('先做智能分析'); return; }
+  r.scores=r.aiScores.slice(); r.status='待审核'; persist(); render(); toast('已采用 AI 建议分，可继续微调');
+};
+$('#btnDraft').onclick=()=>saveScores(false);
+$('#btnConfirm').onclick=()=>saveScores(true);
+$('#btnSend').onclick=()=>{ rec().teacher=$('#teacher').value; sendFeedback(); };
+$('#btnReport').onclick=exportReport;
+$('#btnPrint').onclick=()=>window.print();
+$('#btnBackup').onclick=backup;
+$('#btnRestore').onclick=()=>$('#fileBackup').click();
+$('#fileBackup').onchange=e=>{ if(e.target.files[0]) importPackage(e.target.files[0]); e.target.value=''; };
+$('#btnImport').onclick=()=>$('#filePkg').click();
+$('#filePkg').onchange=e=>{ if(e.target.files[0]) importPackage(e.target.files[0]); e.target.value=''; };
+$('#btnPick').onclick=()=>$('#files').click();
+$('#files').onchange=e=>{ addFiles(e.target.files); e.target.value=''; };
+$('#evidence').onchange=e=>{ rec().evidence=e.target.value; persist(); };
+$('#advice').onchange=e=>{ rec().aiAdvice=e.target.value; persist(); };
+$('#teacher').onchange=e=>{ rec().teacher=e.target.value; persist(); };
+$('#btnAll').onclick=()=>{ overlay=Array.from({length:STAGES.length},(_,i)=>i); drawRadar(); };
+$('#btnSingle').onclick=()=>{ overlay=[state.stage]; drawRadar(); };
+$('#dlgClose').onclick=()=>$('#dlgPending').close();
+$('#dlgImport').onclick=()=>{ $('#dlgPending').close(); $('#filePkg').click(); };
+
+const drop=$('#drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{
+  e.preventDefault(); drop.style.borderColor='#267b82'; drop.style.background='#eef7f6';
+}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{
+  e.preventDefault(); drop.style.borderColor=''; drop.style.background='';
+}));
+drop.addEventListener('drop',e=>{ if(e.dataTransfer&&e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+
+window.addEventListener('storage',e=>{
+  if(e.key===LS_BUS){ renderPending(); }
+});
+setInterval(()=>{ renderPending(); },4000);
+
+render();
+</script>
+<script>window.WMRoster=["20244011024", "20244011041", "20244011011", "20244011028", "20244011045", "20244011015", "20244011032", "20244011002", "20244011019", "20244011036", "20244011006", "20244011023", "20244011040", "20244011010", "20244011027", "20244011044", "20244011014", "20244011031", "20244011001", "20244011018", "20244011035", "20244011005", "20244011022", "20244011039", "20244011009", "20244011026", "20244011043", "20244011013", "20244011030", "20244011047", "20244011017", "20244011034", "20244011004", "20244011021", "20244011038", "20244011008", "20244011025", "20244011042", "20244011012", "20244011029", "20244011046", "20244011016", "20244011033", "20244011003", "20244011020"];</script><script>window.WMFiles=(()=>{function db(){return new Promise((ok,no)=>{let r=indexedDB.open('wm-attachments-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('images');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}async function op(mode,fn){let d=await db();return new Promise((ok,no)=>{let t=d.transaction('images',mode),r=fn(t.objectStore('images'));t.oncomplete=()=>{d.close();ok(r.result)};t.onabort=t.onerror=()=>{d.close();no(t.error||r.error)}})}return {save:(id,f)=>op('readwrite',s=>s.put(f,id)),get:id=>op('readonly',s=>s.get(id))}})();</script><script>window.WMX=(()=>{const key='wm.teaching.v2';function read(){try{return JSON.parse(localStorage.getItem(key))||{pre:[],tasks:[],answers:[]}}catch(e){return {pre:[],tasks:[],answers:[]}}}function put(k,v){let d=read();d[k]=d[k].filter(x=>x.id!==v.id);d[k].push(v);localStorage.setItem(key,JSON.stringify(d));window.dispatchEvent(new Event('wmx'));}return {read,put,key,esc:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}})();</script><script>(()=>{const host=document.getElementById('wmxPage'), main=document.querySelector('main'),E=WMX.esc, dims={region:'地域文化认知',symbol:'文化符号提取',value:'品牌价值转化'},levels={weak:'薄弱起点',mid:'中等起点',adv:'高阶起点'};let page='overview',demo=true;const mock=Array.from({length:45},(_,i)=>{let dim={region:42+(i*17)%57,symbol:25+(i*13)%65,value:20+(i*19)%65},score=Math.round(Object.values(dim).reduce((a,b)=>a+b)/3);return {id:'demo'+i,name:'学生 '+String(i+1).padStart(2,'0'),masked:WMRoster[i].slice(0,3)+"*".repeat(WMRoster[i].length-7)+WMRoster[i].slice(-4),dim,score,level:score<50?'weak':score<75?'mid':'adv',weakest:Object.keys(dim).sort((a,b)=>dim[a]-dim[b])[0],demo:true}});const courseRows=[{"id": "course-01", "title": "非遗主题选择与地域文化定位", "stage": "品牌价值提炼", "count": 45}, {"id": "course-02", "title": "非遗资料检索与来源核验", "stage": "品牌价值提炼", "count": 43}, {"id": "course-03", "title": "文化持有者与主位视角分析", "stage": "品牌价值提炼", "count": 42}, {"id": "course-04", "title": "文化符号形、构、用、权拆解", "stage": "品牌价值提炼", "count": 40}, {"id": "course-05", "title": "文化价值提炼与转译优先级", "stage": "品牌价值提炼", "count": 44}, {"id": "course-06", "title": "品牌命题与核心价值主张", "stage": "品牌价值提炼", "count": 41}, {"id": "course-07", "title": "目标受众画像与需求分析", "stage": "品牌定位分析", "count": 45}, {"id": "course-08", "title": "竞品调研与差异化分析", "stage": "品牌定位分析", "count": 42}, {"id": "course-09", "title": "品牌定位与策略论证", "stage": "品牌定位分析", "count": 40}, {"id": "course-10", "title": "MI 品牌理念系统构建", "stage": "品牌定位分析", "count": 43}, {"id": "course-11", "title": "BI 品牌行为系统构建", "stage": "品牌定位分析", "count": 41}, {"id": "course-12", "title": "VI 视觉识别方向探索", "stage": "品牌视觉识别系统设计", "count": 44}, {"id": "course-13", "title": "品牌标志创意草图", "stage": "品牌视觉识别系统设计", "count": 42}, {"id": "course-14", "title": "标志方案比较与优化", "stage": "品牌视觉识别系统设计", "count": 40}, {"id": "course-15", "title": "品牌标准色与辅助色设计", "stage": "品牌视觉识别系统设计", "count": 45}, {"id": "course-16", "title": "品牌字体与辅助图形设计", "stage": "品牌视觉识别系统设计", "count": 43}, {"id": "course-17", "title": "视觉识别规范与系统整合", "stage": "品牌视觉识别系统设计", "count": 41}, {"id": "course-18", "title": "品牌宣传海报与应用设计", "stage": "品牌视觉识别系统设计", "count": 42}, {"id": "course-19", "title": "品牌情境验证与受众反馈", "stage": "品牌情境验证", "count": 40}, {"id": "course-20", "title": "综合成果展示与设计反思", "stage": "品牌情境验证", "count": 44}];let stage=0,filter='all';const names=['品牌价值凝练','品牌策略与应用','视觉一致性研判','品牌情境验证'];const ranges=[0,6,11,18,20];const stageDims=[['地域文化认知','文化符号提取','品牌价值转化'],['受众需求分析','品牌定位策略','品牌应用规划'],['视觉语言表达','系统一致性','细节规范研判'],['情境适配','受众反馈分析','综合应用验证']];const prompts=['选择非遗项目，说明地域、历史及文化持有者，提交主题说明。','检索至少三份资料，记录出处并核验文化事实。','从文化持有者主位与受众客位分别分析，列出证据及差异。','按形、构、用、权拆解文化符号，说明文化意义。','比较文化价值与转译优先级，说明取舍依据。','形成品牌命题、核心价值主张及证据链。','建立目标受众画像，说明需求与场景。','比较三个竞品并提炼差异化机会。','提出定位陈述并论证策略。','构建品牌理念、使命与价值观。','制定品牌行为规范及应用策略。','提出视觉方向并解释文化依据。','提交三组标志草图与创意说明。','比较标志方案并优化识别性。','制定标准色、辅助色及使用规则。','设计字体与辅助图形并说明一致性。','整合视觉规范并审核系统一致性。','设计品牌宣传海报，说明视觉层级与应用。','开展情境测试，收集受众反馈。','展示综合成果并反思改进方向。'];const keys=['地域、文化本源、持有者','出处、核验、证据','主位、客位、差异','形、构、用、权','价值、转译、优先级','命题、价值主张、证据','受众、需求、场景','竞品、差异化','定位、策略','使命、价值观','行为、规范','视觉、文化','标志、创意','识别、优化','标准色、规范','字体、图形','一致性、系统','海报、层级','情境、反馈','成果、反思'];function liveRows(type,offset){let d=WMX.read();return d.tasks.filter(x=>x.type===type&&(x.stage||0)===stage).map((x,i)=>{let n=new Set(d.answers.filter(y=>y.task===x.id).map(y=>y.name)).size,total=Number(x.total)||((stage===0&&(x.id==='wm01-assignment04'||/主客位.*线路图/.test(x.title)||/竹编.*海报/.test(x.title)))?23:x.target==='全班'?45:Math.max(1,x.target.split(/[,，、]/).length));let example=stage===0?(x.id==='wm01-assignment04'||/主客位.*线路图/.test(x.title)?18:/竹编.*海报/.test(x.title)?23:null):null;return `<tr><td>${offset+i+1}</td><td style="text-align:left"><details><summary>${E(x.title.replace(/^作业四\s*·\s*/,''))}</summary><p>任务要求：${E(x.prompt)}</p><p>反馈关键词：${E(x.criteria)}</p><p>练习轮次：${x.rounds}轮</p><button type="button" onclick="WMCollect.open(${E(JSON.stringify(x.id))})">查看学生作品 / 一键下载</button></details></td><td>${E(x.target)}</td><td>${example!==null?`<span title="示例进度；实际提交 ${n}/${total}">${example}/${total}</span>`:`${n}/${total}`}<div class="bar"><i style="width:${Math.min(100,(example??n)/total*100)}%"></i></div></td></tr>`}).join('')}function courseTable(){return `<div class="scroll"><table><tr><th>序号</th><th>课中任务</th><th>发布对象</th><th>提交进度</th></tr>${courseRows.slice(ranges[stage],ranges[stage+1]).map((x,j)=>{let i=ranges[stage]+j;return `<tr><td>${j+1}</td><td style="text-align:left"><details><summary>${x.title}</summary><p>任务要求：${prompts[i]}</p><p>反馈关键词：${keys[i]}</p></details></td><td>全班</td><td>${x.count}/45<div class="bar"><i style="width:${x.count/45*100}%"></i></div></td></tr>`}).join('')}${liveRows('测验',ranges[stage+1]-ranges[stage])}</table></div>`}function specialTable(){let titles=[['文化本源证据核验','主客位视角辨析','品牌价值转译论证','主客位分析线路图'],['受众画像','定位论证','标志提交＋品牌理念口径','BI 应用','VI 应用部分选品'],['标志审核','色彩规范','字体图形一致性','VI 系统审核'],['情境测试','受众访谈','应用适配','成果反思']][stage];return `<table><tr><th>序号</th><th>专项任务</th><th>发布对象</th><th>提交进度</th></tr>${titles.slice(0,stage===0?3:stage===1?5:4).map((t,i)=>`<tr><td>${i+1}</td><td style="text-align:left"><details><summary>${t}</summary><p>结合当前智能体学习成果，独立完成${t}，提交分析依据及作品说明。${t.includes("选品")?"结合品牌定位、目标受众及使用场景，筛选至少三类VI应用载体，说明材质、规格、功能及选择依据，提交选品清单与参考图。":t.includes("标志提交")?"提交定稿标志及品牌理念口径，说明标志与核心价值、品牌定位之间的关系。":""}</p><p>反馈关键词：${t}、证据、逻辑</p><p>练习轮次：1轮</p></details></td><td>全班</td><td>${[42,40,44,39,43][i]}/45<div class="bar"><i style="width:${[42,40,44,39,43][i]/45*100}%"></i></div></td></tr>`).join('')}${liveRows('专项任务',stage===0?3:stage===1?5:4)}</table>`}function records(){let real=WMX.read().pre.filter(x=>(x.stage||0)===stage);let base=mock.map((x,i)=>{let dim=Object.fromEntries(Object.entries(x.dim).map(([k,v],j)=>[k,Math.min(98,v+stage*7+(stage?((i+j)%5):0))]));let score=Math.round(Object.values(dim).reduce((a,b)=>a+b)/3);return {...x,dim,score,level:score<50?'weak':score<75?'mid':'adv',weakest:Object.keys(dim).sort((a,b)=>dim[a]-dim[b])[0]}});const key='wm.student.sequence.v1';let registry;try{registry=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(registry))registry=[]}catch(e){registry=[]}const identity=r=>String(r.name||r.id||'').trim();const rosterIndex=r=>WMRoster.indexOf(identity(r));for(const r of WMX.read().pre){const id=identity(r);if(id&&rosterIndex(r)<0&&!registry.includes(id))registry.push(id)}try{localStorage.setItem(key,JSON.stringify(registry))}catch(e){}const mask=id=>id.length>7?id.slice(0,3)+'*'.repeat(id.length-7)+id.slice(-4):id;const actual=new Map();for(const r of real){const id=identity(r);if(id)actual.set(id,r)}const numbered=[...actual.values()].map(r=>{const id=identity(r),i=rosterIndex(r);return {...r,studentNo:i>=0?i+1:46+registry.indexOf(id),masked:mask(id)}});return [...base.map((x,i)=>({...x,studentNo:i+1})).filter(x=>!numbered.some(r=>r.studentNo===x.studentNo)),...numbered].sort((a,b)=>a.studentNo-b.studentNo)}function avg(a,k){return a.length?Math.round(a.reduce((s,x)=>s+(k?x.dim[k]:x.score),0)/a.length):0}function render(){Object.keys(dims).forEach((k,i)=>dims[k]=stageDims[stage][i]);document.querySelectorAll('#agentSide button').forEach(b=>b.classList.toggle('active',Number(b.dataset.agent)===stage));main.style.display=page==='original'?'':'none';host.hidden=page==='original';document.querySelectorAll('#wmxNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='original')return;let a=records(),d=WMX.read(), real=d.pre.length;let banner=`<p class="muted"><strong style="font-size:26px">WM0${stage+1}</strong> ${names[stage]} · 班级教学工作台</p><p class="foot">示例班级数据与实际提交记录分别管理</p>`;if(page==='overview'){let weak=Object.keys(dims).sort((x,y)=>avg(a,x)-avg(a,y))[0];host.innerHTML=banner+`<h2>班级前测学情画像</h2><div class="metrics">${[['已测人数',a.length],['综合起点均分',a.length?avg(a):'—'],['薄弱起点',a.filter(x=>x.level==='weak').length],['高阶起点',a.filter(x=>x.level==='adv').length]].map(x=>`<div class="metric"><small>${x[0]}</small><div class="big">${x[1]}</div></div>`).join('')}</div><div class="cols" style="margin-top:16px"><div class="panel"><h3>三维认知起点</h3>${Object.keys(dims).map(k=>`<p>${dims[k]} · ${a.length?avg(a,k):'—'}</p><div class="bar"><i style="width:${avg(a,k)}%"></i></div>`).join('')}</div><div class="panel"><h3>分层分布</h3>${Object.keys(levels).map(k=>{let n=a.filter(x=>x.level===k).length;return `<p>${levels[k]} · ${n} 人</p><div class="bar"><i style="width:${a.length?n/a.length*100:0}%"></i></div>`}).join('')}</div></div>`}else if(page==='pre'){host.innerHTML=banner+`<h2>前测诊断明细</h2><p class="muted">红色分数表示低于40分 · 学号按需展开</p><select id="lowFilter">${[['all','全部学生'],...Object.entries(dims).map(([k,v])=>[k,v+'低于40分']),['score','综合低于40分']].map(([k,v])=>`<option value="${k}" ${filter===k?'selected':''}>${v}</option>`).join('')}</select><div class="panel scroll"><table><thead><tr><th>学生</th>${Object.values(dims).map(x=>`<th>${x}</th>`).join('')}<th>综合</th><th>分层</th><th>薄弱项</th></tr></thead><tbody>${a.map((x,i)=>({...x,idx:i})).filter(x=>filter==='all'||(filter==='score'?x.score:x.dim[filter])<40).map((x,i)=>`<tr><td><div class="student-id-row"><span>${'学生 '+String(x.studentNo).padStart(2,'0')}</span><button class="id-toggle" type="button" aria-expanded="false" onclick="const t=this.nextElementSibling;t.hidden=!t.hidden;this.setAttribute('aria-expanded',String(!t.hidden));this.textContent=t.hidden?'查看学号':'收起学号'">查看学号</button><span class="masked-id" hidden>${E(x.masked||(/^\d{8,}$/.test(x.name)?x.name.slice(0,3)+'*'.repeat(x.name.length-7)+x.name.slice(-4):'未登记学号'))}</span></div></td>${Object.keys(dims).map(k=>`<td class="${x.dim[k]<40?'low-score':''}">${E(x.dim[k])}</td>`).join('')}<td class="${x.score<40?'low-score':''}">${E(x.score)}</td><td>${levels[x.level]}</td><td>${dims[x.weakest]}</td></tr>`).join('')}</tbody></table></div><div class="panel"><h3>班级低分分布分析</h3><div style="display:flex;gap:35px;align-items:end;height:210px;padding:20px">${[...Object.keys(dims),'score'].map(k=>{let n=a.filter(x=>(k==='score'?x.score:x.dim[k])<40).length;return `<div style="flex:1;text-align:center"><b>${n} 人</b><div style="height:${n*5}px;background:#234b60;border-radius:4px 4px 0 0;margin:8px auto;width:55%"></div>${dims[k]||'综合'}</div>`}).join('')}</div></div>`;document.getElementById('lowFilter').onchange=e=>{filter=e.target.value;render()}}else if(page==='quiz' ||page==='path'){let type=page==='quiz'?'测验':'专项任务';host.innerHTML=banner+`<h2>${type}设计与发布</h2><div class="panel"><div class="field"><label>标题</label><input id="xtitle" style="width:100%"></div><div class="field"><label>发布对象（全班或学生姓名/学号）</label><input id="xtarget" value="全班"></div><div class="field"><label>任务人数（留空按发布对象计算）</label><input id="xtotal" type="number" min="1" placeholder="45"></div><div class="field"><label>题目 / 任务要求</label><textarea id="xprompt"></textarea></div><div class="field"><label>反馈关键词（逗号分隔，仅用于规则提示）</label><input id="xcriteria" style="width:100%"></div><div class="field"><label>练习轮次</label><input id="xround" type="number" min="1" max="5" value="${1}"></div><button class="primary" id="xpublish">发布到学生端</button></div><div class="panel"><h3>已发布</h3>${page==='quiz'?courseTable():specialTable()}</div>`;document.getElementById('xpublish').onclick=()=>{let get=k=>document.getElementById(k).value.trim(),title=get('xtitle'),prompt=get('xprompt');if(!title||!prompt)return alert('请填写标题与要求');WMX.put('tasks',{id:Date.now().toString(),stage,type,title,prompt,target:get('xtarget')||'全班',total:Math.max(0,Math.floor(Number(get('xtotal'))||0)),criteria:get('xcriteria'),rounds:Math.max(1,Math.min(5,Number(get('xround'))||1))});render()}}else{host.innerHTML=banner+`<h2>多轮练习与反馈记录</h2><div class="panel scroll"><table><tr><th>学生</th><th>任务</th><th>轮次</th><th>作答证据</th><th>规则反馈</th></tr>${d.answers.map(x=>`<tr><td>${E(x.name)}</td><td>${E(d.tasks.find(t=>t.id===x.task)?.title)}</td><td>${x.round}</td><td>${E(x.text)}</td><td>${E(x.feedback)}</td></tr>`).join('')}</table><p class="muted">按轮次查看证据；能力评分仍由教师在六维评价中确认。</p></div>`}}document.querySelectorAll('#wmxNav button').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});window.addEventListener('storage',e=>{if(e.key===WMX.key&&['overview','pre','round','quiz','path'].includes(page))render()});try{let d=WMX.read();if(!localStorage.getItem('wm.assignment04.v1')){if(!d.tasks.some(x=>x.id==='wm01-assignment04'||(x.type==='专项任务'&&x.title.includes('主客位')&&x.title.includes('线路图')))){WMX.put('tasks',{id:'wm01-assignment04',stage:0,type:'专项任务',title:'主客位线路图分析',target:'全班',prompt:'结合所选非遗主题，使用学生端主客位分析线路图工具。分别梳理文化持有者的主位视角与当代受众的客位视角，标注文化事实、资料出处、文化符号、价值提炼及品牌转译节点，说明节点间的逻辑关系与取舍依据。提交完整线路图图片及简要分析说明。',criteria:'主位,客位,文化本源,证据,线路图,品牌价值转译',rounds:1});}localStorage.setItem('wm.assignment04.v1','1')}}catch(e){console.warn(e)}const side=document.createElement('aside');side.id='agentSide';side.innerHTML=names.map((n,i)=>`<button data-agent="${i}"><strong>WM0${i+1}</strong> ${n}</button>`).join('');document.body.append(side);side.onclick=e=>{let b=e.target.closest('button');if(!b)return;stage=Number(b.dataset.agent);filter='all';if(page==='original'){state.stage=stage;window.render?.()}render()};render()})();</script><dialog id="wmCollect" style="width:min(1000px,94vw);max-height:85vh;overflow:auto"><h2 id="wmCollectTitle"></h2><button id="wmZip" class="primary">一键下载全部作品 ZIP</button> <button onclick="this.closest('dialog').close()">关闭</button><p id="wmCollectStatus"></p><div id="wmCollectBody"></div></dialog><script>
+window.WMCollect=(()=>{let current,urls=[];const $=id=>document.getElementById(id),safe=s=>String(s||'未命名').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/^\.+$/,'_'),enc=new TextEncoder();function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+// Standard uncompressed ZIP, UTF-8 filenames, CRC32.
+function zip(entries){let chunks=[],central=[],offset=0,total=0;for(let [name,data] of entries){let n=enc.encode(name),crc=0xffffffff;for(let b of data){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}crc=(crc^0xffffffff)>>>0;let h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,2048,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true);h.set(n,30);let c=new Uint8Array(46+n.length),w=new DataView(c.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,2048,true);w.setUint32(16,crc,true);w.setUint32(20,data.length,true);w.setUint32(24,data.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);c.set(n,46);chunks.push(h,data);central.push(c);offset+=h.length+data.length;total+=c.length}let e=new Uint8Array(22),v=new DataView(e.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,entries.length,true);v.setUint16(10,entries.length,true);v.setUint32(12,total,true);v.setUint32(16,offset,true);return new Blob([...chunks,...central,e],{type:'application/zip'})}
+async function open(id){current=id;urls.forEach(URL.revokeObjectURL);urls=[];let d=WMX.read(),t=d.tasks.find(x=>x.id===id),a=d.answers.filter(x=>x.task===id);$('wmCollectTitle').textContent=t?.title||'学生作品';$('wmCollectStatus').textContent=`实际提交 ${new Set(a.map(x=>x.name)).size} 人 · ${a.length} 份记录`;let host=$('wmCollectBody');host.replaceChildren();if(!$('wmCollect').open)$('wmCollect').showModal();for(let x of a){let box=document.createElement('section');box.className='panel';let h=document.createElement('h3'),p=document.createElement('p');h.textContent=x.name+' · 第'+x.round+'轮';p.textContent=x.text||'无文字说明';box.append(h,p);host.append(box);for(let f of x.images||[]){try{let b=await WMFiles.get(f.id);if(!b)throw Error();let u=URL.createObjectURL(b);urls.push(u);let link=document.createElement('a'),im=document.createElement('img'),btn=document.createElement('button');link.href=u;link.target='_blank';im.src=u;im.style.cssText='width:160px;height:120px;object-fit:contain;vertical-align:middle;margin:6px';link.append(im);btn.textContent='下载原图';btn.onclick=()=>download(b,f.name);box.append(link,btn)}catch(e){box.append(document.createTextNode('附件不可用：'+f.name))}}}if(!a.length)host.textContent='暂无实际提交作品。'}
+$('wmZip').onclick=async()=>{let btn=$('wmZip');btn.disabled=true;try{let d=WMX.read(),t=d.tasks.find(x=>x.id===current),a=d.answers.filter(x=>x.task===current),entries=[],missing=[],used=new Set();for(let [i,x] of a.entries()){for(let [j,f] of (x.images||[]).entries()){let b=await WMFiles.get(f.id);if(!b){missing.push(f.name);continue}let name=safe(x.name)+'_第'+safe(x.round)+'轮_'+(j+1)+'_'+safe(f.name),candidate=name,k=2;while(used.has(candidate.toLowerCase()))candidate=k+++'_'+name;used.add(candidate.toLowerCase());entries.push([candidate,new Uint8Array(await b.arrayBuffer())])}}if(!entries.length)return alert('暂无可下载图片'+(missing.length?'，有'+missing.length+'张附件不可用':''));download(zip(entries),safe(t?.title)+'-学生作品.zip');if(missing.length)alert('已打包可用图片，另有'+missing.length+'张附件不可用。')}catch(e){alert('打包失败：'+e.message)}finally{btn.disabled=false}};return {open}})();</script><style>body{background:#eef1f3!important;color:#153242}#agentSide{background:#dce2e6!important;border:0!important;padding:14px!important;border-radius:10px}#agentSide button,#agentSide button.active{background:#153242!important;color:#fff!important;border:1px solid #153242!important;text-align:left!important}#agentSide button *{color:#fff!important}#agentSide button.active{background:#244c65!important;border-color:#7698ad!important;box-shadow:inset 4px 0 #a9c9da}#agentSide strong{font-size:23px!important;display:block}#wmxPage .panel,#wmxPage .metric{background:white!important;border-color:#d7e0e5!important}#wmxPage .bar{background:#e1e7eb!important}#wmxPage .bar i{background:#234b60!important}header{background:#153242!important}</style><script>(()=>{function sync(){let d=WMX.read(),bus=busRead();let changed=false;for(const a of d.answers){let t=d.tasks.find(x=>x.id===a.task);if(!t||!WMRoster.includes(a.name))continue;let id='task-evidence-'+a.id;if(bus.some(x=>x.id===id))continue;let p={student:a.name,stage:'WM-0'+((t.stage||0)+1),topic:t.title,at:a.at,evidenceText:a.text||'',sources:[],links:[],chars:{mi:0,bi:0,vi:0},images:[],taskAttachments:a.images||[]};bus.push({id,type:'submit',from:a.name,to:'teacher',agent:p.stage,at:a.at,payload:p,read:false});changed=true}if(changed){busWrite(bus);renderPending()}}window.addEventListener('storage',e=>{if(e.key===WMX.key)sync()});sync()})();</script><style id="student-id-only">#students button{justify-content:flex-start!important;text-align:left!important}#students button > span,#students button > small,#students button > .tag{display:none!important}</style><script>(()=>{const list=document.getElementById('students');if(!list)return;function clean(){for(const b of list.querySelectorAll('button')){const id=b.textContent.match(/\d{3}\*{4}\d{4}|\d{7,}/);if(id&&b.textContent.trim()!==id[0])b.textContent=maskStudent(id[0]);}}new MutationObserver(clean).observe(list,{childList:true,subtree:true,characterData:true});clean();})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1c1c7799c54e46349cc23295b5e08299","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
